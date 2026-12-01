@@ -5,6 +5,20 @@
    #F7A600, cantos de 50px e o painel que "sobe" sobre o hero.
    ===================================================================== */
 
+/* Alturas-padrão das imagens (iguais em todos os cartões, qualquer que seja
+   o formato ou o tamanho da foto: a imagem é recortada com object-fit). */
+:root {
+    --gu-img-card: 240px;
+    --gu-img-area: 420px;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --gu-img-card: 200px;
+        --gu-img-area: 240px;
+    }
+}
+
 .gu-page {
     width: 100%;
     display: block;
@@ -433,7 +447,7 @@ html:has(.gu-chipbar) body {
     z-index: 1;
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    height: var(--gu-img-area);
     object-fit: cover;
     border-radius: 28px;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
@@ -471,7 +485,7 @@ html:has(.gu-chipbar) body {
 
 .gu-card__media {
     position: relative;
-    aspect-ratio: 16 / 10;
+    height: var(--gu-img-card);
     overflow: hidden;
     background: var(--gray);
 }
@@ -1242,7 +1256,7 @@ html:has(.gu-chipbar) body {
     }
 
     .hx__media {
-        aspect-ratio: 16 / 9;
+        height: var(--gu-img-card);
     }
 
     .hx__body {
@@ -1342,7 +1356,7 @@ html:has(.gu-chipbar) body {
 }
 
 .mv__img {
-    aspect-ratio: 16 / 7;
+    height: var(--gu-img-card);
     overflow: hidden;
 }
 
@@ -1525,5 +1539,166 @@ html:has(.gu-chipbar) body {
 
     .mv__values-head {
         margin-top: 50px;
+    }
+}
+
+/* =====================================================================
+   Página Empresas — cartões com foto, logótipo, área e descrição
+   ===================================================================== */
+.co-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.co {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: 28px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.co[hidden] {
+    display: none;
+}
+
+.co:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.co:focus-visible {
+    outline: 3px solid var(--text-color4);
+    outline-offset: 4px;
+}
+
+.co__media {
+    position: relative;
+    display: block;
+    height: var(--gu-img-card);
+    background: var(--gray);
+}
+
+.co__media > img {
+    /* Absoluta: a foto preenche a caixa 16:9 e é recortada, seja qual for o
+       seu formato (uma foto vertical já não estica o cartão nem a linha). */
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.co:hover .co__media > img {
+    transform: scale(1.05);
+}
+
+/* Logótipo numa "pastilha" branca que sobrepõe a foto */
+.co__logo {
+    position: absolute;
+    z-index: 2;
+    left: 20px;
+    bottom: -30px;
+    display: grid;
+    place-items: center;
+    height: 64px;
+    min-width: 120px;
+    max-width: 70%;
+    padding: 10px 18px;
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.co__logo img {
+    max-height: 44px;
+    max-width: 170px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.co__body {
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 46px 26px 26px;
+}
+
+.co__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.co__meta .gu-card__tag {
+    margin-bottom: 0;
+}
+
+.co__since {
+    font-size: 0.8rem;
+    color: var(--light-gray);
+    white-space: nowrap;
+}
+
+.co__name {
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: var(--text-color2);
+    margin-bottom: 10px;
+}
+
+.co__desc {
+    color: #555;
+    font-size: 0.97rem;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.co__link {
+    margin-top: auto;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.co__link::after {
+    content: ' →';
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.co:hover .co__link::after {
+    transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .co,
+    .co__media > img,
+    .co__link::after {
+        transition: none;
+    }
+}
+
+@media (max-width: 1024px) {
+    .co-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .co-grid {
+        grid-template-columns: 1fr;
     }
 }

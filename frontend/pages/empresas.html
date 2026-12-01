@@ -10,82 +10,10 @@
     <title>Empresas - Grupo Unione</title>
     <link rel="icon" href="../public/Grupo-Unione_Logotipo.ico" type="image/x-icon">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sections.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="../css/responsivStyle.css">
     <link rel="stylesheet" href="../css/load.css">
-    <style>
-        .hero-empresas {
-            background-color: #f4f4f4;
-            padding: 100px 20px;
-            text-align: center;
-        }
-
-        .hero-empresas h1 {
-            font-size: 3rem;
-            color: #b52e0f;
-            margin-bottom: 20px;
-        }
-
-        .hero-empresas p {
-            font-size: 1.2rem;
-            color: #666;
-        }
-
-        .empresas-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-            padding: 80px 10%;
-            background-color: #fff;
-            border-top-left-radius: var(--border2);
-            border-top-right-radius: var(--border2);
-        }
-
-        .empresa-card {
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            padding: 40px 20px;
-            text-align: center;
-            transition: transform 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            height: 100%;
-        }
-
-        .empresa-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .empresa-logo {
-            height: 80px;
-            width: auto;
-            object-fit: contain;
-            margin-bottom: 30px;
-            max-width: 100%;
-        }
-
-        .empresa-card h3 {
-            margin-bottom: 15px;
-            color: #333;
-        }
-
-        .empresa-card .btn-saiba-mais {
-            display: inline-block;
-            padding: 10px 25px;
-            background-color: #b52e0f;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            transition: background 0.3s;
-            margin-top: 20px;
-        }
-
-        .empresa-card .btn-saiba-mais:hover {
-            background-color: #8a230b;
-        }
-    </style>
 </head>
 
 <body>
@@ -183,82 +111,189 @@
         </div>
     </header>
 
-    <main>
-        <section class="hero-empresas">
-            <h1 data-translate="empresas">Nossas Empresas</h1>
+    <main class="gu-page">
+        <section class="gu-hero" style="background-image: url('../assets/Imagens/unione_grupo.jpg');">
+            <div class="gu-hero__inner">
+                <ol class="gu-breadcrumb" aria-label="Localização">
+                    <li><a href="/">Início</a></li>
+                    <li aria-current="page">Empresas</li>
+                </ol>
+                <span class="gu-eyebrow">Um grupo, várias especialidades</span>
+                <h1 data-translate="empresas">Nossas Empresas</h1>
+                <p>11 empresas que se complementam — da construção à energia, da agroindústria à saúde e à
+                    educação — e trabalham em rede para entregar projectos completos.</p>
+                <div class="gu-actions">
+                    <a class="gu-btn gu-btn--primary" href="#lista-empresas">Ver empresas</a>
+                    <a class="gu-btn gu-btn--ghost" href="/areas-negocios">Áreas de negócio</a>
+                </div>
+            </div>
         </section>
 
-        <section class="empresas-grid">
-            <div class="empresa-card">
-                <img src="../assets/logo/C&M-Logo.png" alt="Logótipo Corpo e Mente" class="empresa-logo">
-                <h3 data-translate="corpo-e-mente">Corpo e Mente</h3>
-                <a href="/empresas/corpo-e-mente" class="btn-saiba-mais" data-translate="saiba-mais">Saiba
-                    Mais</a>
+        <div class="gu-panel">
+            <div class="gu-stats gu-reveal" aria-label="O grupo em números">
+                <div class="gu-stat"><strong data-count="11">11</strong><span>Empresas do grupo</span></div>
+                <div class="gu-stat"><strong data-count="12">12</strong><span>Áreas de negócio</span></div>
+                <div class="gu-stat"><strong data-count="2005">2005</strong><span>Ano de fundação do Grupo Unione</span></div>
+                <div class="gu-stat"><strong>POLIS</strong><span>Polo onde as empresas do grupo se integram</span></div>
             </div>
 
-            <div class="empresa-card">
-                <img src="../assets/logo/Fibra-Logo.png" alt="Logótipo Fibra" class="empresa-logo">
-                <h3 data-translate="FIBRA">Fibra</h3>
-                <a href="/empresas/fibra" class="btn-saiba-mais" data-translate="saiba-mais">Saiba Mais</a>
-            </div>
+            <section id="lista-empresas" class="gu-section" style="padding-left:0;padding-right:0" aria-label="Lista de empresas">
+                <div class="gu-chipbar" data-filter-bar="#empresas-grid" role="toolbar" aria-label="Filtrar empresas por área">
+                <button type="button" class="gu-chip is-active" data-filter="all" aria-pressed="true">Todas</button>
+                <button type="button" class="gu-chip" data-filter="industria" aria-pressed="false">Construção e indústria</button>
+                <button type="button" class="gu-chip" data-filter="energia" aria-pressed="false">Energia</button>
+                <button type="button" class="gu-chip" data-filter="tecnologia" aria-pressed="false">Telecomunicações</button>
+                <button type="button" class="gu-chip" data-filter="agro" aria-pressed="false">Agroindústria</button>
+                <button type="button" class="gu-chip" data-filter="saude" aria-pressed="false">Saúde</button>
+                <button type="button" class="gu-chip" data-filter="ensino" aria-pressed="false">Educação</button>
+                <button type="button" class="gu-chip" data-filter="servicos" aria-pressed="false">Serviços</button>
+                </div>
+                <div id="empresas-grid" class="co-grid">
+                <a class="co gu-reveal" href="/empresas/corpo-e-mente" data-category="saude">
+                    <span class="co__media">
+                        <img src="../assets/Imagens/4_Hero_Corpo &amp; Mente.jpeg" alt="" loading="eager" decoding="async" width="800" height="500">
+                        <span class="co__logo"><img src="../assets/logo/C&amp;M-Logo.png" alt="Logótipo Corpo e Mente" loading="lazy" decoding="async"></span>
+                    </span>
+                    <span class="co__body">
+                        <span class="co__meta"><span class="gu-card__tag">Saúde</span><span class="co__since">Desde 2009</span></span>
+                        <h2 class="co__name">Corpo e Mente</h2>
+                        <span class="co__desc">Clínica de saúde integral com atendimento 24 horas por dia, 7 dias por semana.</span>
+                        <span class="co__link">Conhecer a empresa</span>
+                    </span>
+                </a>
+                <a class="co gu-reveal" href="/empresas/fibra" data-category="tecnologia">
+                    <span class="co__media">
+                        <img src="../assets/Imagens/10_Hero_Fibra.jpeg" alt="" loading="eager" decoding="async" width="800" height="500">
+                        <span class="co__logo"><img src="../assets/logo/Fibra-Logo.png" alt="Logótipo Fibra" loading="lazy" decoding="async"></span>
+                    </span>
+                    <span class="co__body">
+                        <span class="co__meta"><span class="gu-card__tag">Telecomunicações</span></span>
+                        <h2 class="co__name">Fibra</h2>
+                        <span class="co__desc">Conectividade e soluções tecnológicas no sul de Angola, com projectos como o Porto do Namibe e o POLIS.</span>
+                        <span class="co__link">Conhecer a empresa</span>
+                    </span>
+                </a>
+                <a class="co gu-reveal" href="/empresas/okukulanaua" data-category="ensino">
+                    <span class="co__media">
+                        <img src="../assets/Imagens/Hero-Cursos-Okukulanaua.jpg" alt="" loading="eager" decoding="async" width="800" height="500">
+                        <span class="co__logo"><img src="../assets/logo/Okukulanaua_Logo.png" alt="Logótipo Okukulanaua" loading="lazy" decoding="async"></span>
+                    </span>
+                    <span class="co__body">
+                        <span class="co__meta"><span class="gu-card__tag">Educação técnica</span></span>
+                        <h2 class="co__name">Okukulanaua</h2>
+                        <span class="co__desc">Instituto politécnico com ensino técnico em sistema dual, aliando teoria e prática.</span>
+                        <span class="co__link">Conhecer a empresa</span>
+                    </span>
+                </a>
+                <a class="co gu-reveal" href="/empresas/quavi" data-category="agro">
+                    <span class="co__media">
+                        <img src="../assets/Imagens/Hero-Granja_Quavi.jpg" alt="" loading="lazy" decoding="async" width="800" height="500">
+                        <span class="co__logo"><img src="../assets/logo/Quavi_Logo.png" alt="Logótipo Quavi" loading="lazy" decoding="async"></span>
+                    </span>
+                    <span class="co__body">
+                        <span class="co__meta"><span class="gu-card__tag">Agroindústria</span><span class="co__since">Desde 2014</span></span>
+                        <h2 class="co__name">Quavi</h2>
+                        <span class="co__desc">Agronegócio com produção sustentável e inovadora, incluindo a granja de suínos do POLIS.</span>
+                        <span class="co__link">Conhecer a empresa</span>
+                    </span>
+                </a>
+                <a class="co gu-reveal" href="/empresas/unione" data-category="servicos">
+                    <span class="co__media">
+                        <img src="../assets/Imagens/11_Hero_Unione Consultoria.jpg" alt="" loading="lazy" decoding="async" width="800" height="500">
+                        <span class="co__logo"><img src="../assets/logo/Unione_Logo-Horizontal.png" alt="Logótipo Unione Consultoria" loading="lazy" decoding="async"></span>
+                    </span>
+                    <span class="co__body">
+                        <span class="co__meta"><span class="gu-card__tag">Consultoria</span></span>
+                        <h2 class="co__name">Unione Consultoria</h2>
+                        <span class="co__desc">Braço estratégico do grupo em recursos humanos, marketing, contabilidade e finanças.</span>
+                        <span class="co__link">Conhecer a empresa</span>
+                    </span>
+                </a>
+                <a class="co gu-reveal" href="/empresas/mbt" data-category="energia">
+                    <span class="co__media">
+                        <img src="../assets/Imagens/3_Hero_MBT_Op.2.jpeg" alt="" loading="lazy" decoding="async" width="800" height="500">
+                        <span class="co__logo"><img src="../assets/logo/MBT_Energia-Logo.png" alt="Logótipo MBT Energia" loading="lazy" decoding="async"></span>
+                    </span>
+                    <span class="co__body">
+                        <span class="co__meta"><span class="gu-card__tag">Energia</span><span class="co__since">Desde 2010</span></span>
+                        <h2 class="co__name">MBT Energia</h2>
+                        <span class="co__desc">Geração, transmissão e distribuição de energia, com foco em sustentabilidade e eficiência.</span>
+                        <span class="co__link">Conhecer a empresa</span>
+                    </span>
+                </a>
+                <a class="co gu-reveal" href="/empresas/kalanaua" data-category="servicos">
+                    <span class="co__media">
+                        <img src="../assets/Imagens/Areas/12_Área Negócio_Hotelaria.jpg" alt="" loading="lazy" decoding="async" width="800" height="500">
+                        <span class="co__logo"><img src="../assets/logo/Kalanaua-Logo.png" alt="Logótipo Kalanaua" loading="lazy" decoding="async"></span>
+                    </span>
+                    <span class="co__body">
+                        <span class="co__meta"><span class="gu-card__tag">Hotelaria e turismo</span><span class="co__since">Desde 2008</span></span>
+                        <h2 class="co__name">Kalanaua</h2>
+                        <span class="co__desc">Restauração, eventos, lavandaria e hotelaria, com o futuro Hotel Kalanaua no POLIS.</span>
+                        <span class="co__link">Conhecer a empresa</span>
+                    </span>
+                </a>
+                <a class="co gu-reveal" href="/empresas/infraone" data-category="industria">
+                    <span class="co__media">
+                        <img src="../assets/Imagens/7_Hero_Infraone.jpeg" alt="" loading="lazy" decoding="async" width="800" height="500">
+                        <span class="co__logo"><img src="../assets/logo/Infraone-Logo.png" alt="Logótipo Infraone" loading="lazy" decoding="async"></span>
+                    </span>
+                    <span class="co__body">
+                        <span class="co__meta"><span class="gu-card__tag">Construção civil</span><span class="co__since">Desde 2014</span></span>
+                        <h2 class="co__name">Infraone</h2>
+                        <span class="co__desc">Engenharia civil: construção, reabilitação, infraestruturas e fiscalização de obras.</span>
+                        <span class="co__link">Conhecer a empresa</span>
+                    </span>
+                </a>
+                <a class="co gu-reveal" href="/empresas/metalangol" data-category="industria">
+                    <span class="co__media">
+                        <img src="../assets/Imagens/8_Hero_Metalangol.jpeg" alt="" loading="lazy" decoding="async" width="800" height="500">
+                        <span class="co__logo"><img src="../assets/logo/Metalangol_Logo-Vertical.png" alt="Logótipo Metalangol" loading="lazy" decoding="async"></span>
+                    </span>
+                    <span class="co__body">
+                        <span class="co__meta"><span class="gu-card__tag">Metalomecânica</span><span class="co__since">Desde 2008</span></span>
+                        <h2 class="co__name">Metalangol</h2>
+                        <span class="co__desc">Transformação metálica, estruturas, caldeiraria e manutenção industrial.</span>
+                        <span class="co__link">Conhecer a empresa</span>
+                    </span>
+                </a>
+                <a class="co gu-reveal" href="/empresas/mater" data-category="industria">
+                    <span class="co__media">
+                        <img src="../assets/Imagens/9_Hero_Mater.jpeg" alt="" loading="lazy" decoding="async" width="800" height="500">
+                        <span class="co__logo"><img src="../assets/logo/Mater_Logo-Horizontal.png" alt="Logótipo Mater" loading="lazy" decoding="async"></span>
+                    </span>
+                    <span class="co__body">
+                        <span class="co__meta"><span class="gu-card__tag">Carpintaria e marcenaria</span><span class="co__since">Desde 2014</span></span>
+                        <h2 class="co__name">Mater</h2>
+                        <span class="co__desc">Transformação e acabamento em madeira para construção, mobiliário e interiores.</span>
+                        <span class="co__link">Conhecer a empresa</span>
+                    </span>
+                </a>
+                <a class="co gu-reveal" href="/empresas/tecnology" data-category="industria">
+                    <span class="co__media">
+                        <img src="../assets/Imagens/6_Hero_Tecnology_Op.2.jpg" alt="" loading="lazy" decoding="async" width="800" height="500">
+                        <span class="co__logo"><img src="../assets/logo/Tecnology_Logo-Horizontal.png" alt="Logótipo Tecnology" loading="lazy" decoding="async"></span>
+                    </span>
+                    <span class="co__body">
+                        <span class="co__meta"><span class="gu-card__tag">Mecânica industrial</span><span class="co__since">Desde 2008</span></span>
+                        <h2 class="co__name">Tecnology</h2>
+                        <span class="co__desc">Oficina de referência em mecânica e manutenção industrial de alta exigência técnica.</span>
+                        <span class="co__link">Conhecer a empresa</span>
+                    </span>
+                </a>
+                </div>
+                <p class="gu-empty" data-filter-empty>Não há empresas nesta área.</p>
+            </section>
+        </div>
 
-            <div class="empresa-card">
-                <img src="../assets/logo/Okukulanaua_Logo.png" alt="Logótipo Okukulanaua" class="empresa-logo">
-                <h3 data-translate="okukulanaua">Okukulanaua</h3>
-                <a href="/empresas/okukulanaua" class="btn-saiba-mais" data-translate="saiba-mais">Saiba
-                    Mais</a>
+        <section class="gu-cta gu-reveal">
+            <div>
+                <h2>Não sabe qual empresa procurar?</h2>
+                <p>Diga-nos o que precisa e encaminhamos o seu pedido para a empresa certa do grupo.</p>
             </div>
-
-            <div class="empresa-card">
-                <img src="../assets/logo/Quavi_Logo.png" alt="Logótipo Quavi" class="empresa-logo">
-                <h3 data-translate="quavi">Quavi</h3>
-                <a href="/empresas/quavi" class="btn-saiba-mais" data-translate="saiba-mais">Saiba Mais</a>
-            </div>
-
-            <div class="empresa-card">
-                <img src="../assets/logo/Unione_Logo-Horizontal.png" alt="Logótipo Unione Consultoria" class="empresa-logo">
-                <h3 data-translate="UNIONE">Unione</h3>
-                <a href="/empresas/unione" class="btn-saiba-mais" data-translate="saiba-mais">Saiba Mais</a>
-            </div>
-
-            <div class="empresa-card">
-                <img src="../assets/logo/MBT_Energia-Logo.png" alt="Logótipo MBT Energia" class="empresa-logo">
-                <h3 data-translate="MBT ENERGIA ">MBT Energia</h3>
-                <a href="/empresas/mbt" class="btn-saiba-mais" data-translate="saiba-mais">Saiba Mais</a>
-            </div>
-
-            <div class="empresa-card">
-                <img src="../assets/logo/Kalanaua-Logo.png" alt="Logótipo Kalanaua" class="empresa-logo">
-                <h3 data-translate="kalanaua">Kalanaua</h3>
-                <a href="/empresas/kalanaua" class="btn-saiba-mais" data-translate="saiba-mais">Saiba
-                    Mais</a>
-            </div>
-
-            <div class="empresa-card">
-                <img src="../assets/logo/Infraone-Logo.png" alt="Logótipo Infraone" class="empresa-logo">
-                <h3 data-translate="INFRAONE">Infraone</h3>
-                <a href="/empresas/infraone" class="btn-saiba-mais" data-translate="saiba-mais">Saiba
-                    Mais</a>
-            </div>
-
-            <div class="empresa-card">
-                <img src="../assets/logo/Metalangol_Logo-Vertical.png" alt="Logótipo Metalangol" class="empresa-logo">
-                <h3 data-translate="METALANGOL">Metalangol</h3>
-                <a href="/empresas/metalangol" class="btn-saiba-mais" data-translate="saiba-mais">Saiba
-                    Mais</a>
-            </div>
-
-            <div class="empresa-card">
-                <img src="../assets/logo/Mater_Logo-Horizontal.png" alt="Logótipo Mater" class="empresa-logo">
-                <h3 data-translate="MATER">Mater</h3>
-                <a href="/empresas/mater" class="btn-saiba-mais" data-translate="saiba-mais">Saiba Mais</a>
-            </div>
-
-            <div class="empresa-card">
-                <img src="../assets/logo/Tecnology_Logo-Horizontal.png" alt="Logótipo Tecnology" class="empresa-logo">
-                <h3 data-translate="tecnology">Tecnology</h3>
-                <a href="/empresas/tecnology" class="btn-saiba-mais" data-translate="saiba-mais">Saiba
-                    Mais</a>
+            <div class="gu-actions">
+                <a class="gu-btn gu-btn--ghost" href="/contactos">Fale connosco</a>
+                <a class="gu-btn gu-btn--ghost" href="/empreendimentos">Ver empreendimentos</a>
             </div>
         </section>
     </main>
@@ -367,37 +402,24 @@
             </div>
         </div>
     </footer>
-
-  
+    <script src="../js/script.js"></script>
+    <script src="../js/routes.js"></script>
+    <script src="../js/searchData.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script>gsap.registerPlugin(ScrollTrigger);</script>
-
-    <script src="../../js/script.js"></script>
-    <script src="../../js/routes.js"></script>
-    <script src="../../js/searchData.js"></script>
-
-
-    <script src="https://unpkg.com/@studio-freight/lenis@1.0.36/dist/lenis.umd.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://unpkg.com/@studio-freight/lenis@1.1.4/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
     <script>
-        const lenis = new Lenis({
-            smooth: true,
-            lerp: 0.08,
-            wheelMultiplier: 0.8,
-        });
-
-        function raf(t) {
-            lenis.raf(t);
-            ScrollTrigger.update();
-            requestAnimationFrame(raf);
+        if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+        if (window.Lenis) {
+            window.lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.8 });
+            (function raf(t) {
+                window.lenis.raf(t);
+                if (window.ScrollTrigger) ScrollTrigger.update();
+                requestAnimationFrame(raf);
+            })(0);
         }
-
-        requestAnimationFrame(raf);
     </script>
+    <script src="../js/sections.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             var lazyImages = [].slice.call(document.querySelectorAll("img.lazy"));

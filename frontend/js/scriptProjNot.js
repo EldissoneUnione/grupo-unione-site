@@ -28,35 +28,73 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
     }
 
-    // Carregar Notícias dinamicamente da API
-    try {
-        const response = await fetch('/api/v1/news');
-        if (response.ok) {
-            const data = await response.json();
-            // Mapear para o formato que o frontend espera
-            window.NOTICIAS_DATA = data.map(n => ({
-                id: n.id,
-                img: n.imagem,
-                titulo: n.titulo,
-                conteudo: n.conteudo,
-                blocos: n.blocos,
-                data: n.dataPublicacao,
-                imagens: n.resumo && n.resumo.startsWith('[{') ? JSON.parse(n.resumo) : []
-            }));
-            
-            inicializarCarouselNoticias();
-            configurarSwipe();
-        } else {
-            console.error('Erro na API de notícias:', response.status);
-            // Fallback
-            if(window.NOTICIAS_DATA) inicializarCarouselNoticias();
-        }
-    } catch(err) {
-        console.error('Falha ao buscar notícias:', err);
-        // Fallback
-        if(window.NOTICIAS_DATA) inicializarCarouselNoticias();
-    }
+    carregarNoticias();
 });
+
+// ─── Notícias: carregamento com skeleton, limite de tempo e nova tentativa ──
+function mostrarSkeletonNoticias() {
+    const container = document.getElementById('noticias-cards');
+    if (!container) return;
+    const quantos = window.innerWidth <= 768 ? 1 : NOTICIAS_CONFIG.itemsPorPagina;
+    container.setAttribute('aria-busy', 'true');
+    container.innerHTML = Array.from({ length: quantos }, () => `
+        <div class="card-blog is-skeleton" aria-hidden="true">
+            <section>
+                <span class="sk-line"></span>
+                <span class="sk-line sk-line--short"></span>
+                <span class="sk-pill"></span>
+            </section>
+        </div>`).join('') + '<span class="sr-only" style="position:absolute;left:-9999px">A carregar notícias…</span>';
+}
+
+function mostrarErroNoticias() {
+    const container = document.getElementById('noticias-cards');
+    if (!container) return;
+    container.removeAttribute('aria-busy');
+    container.innerHTML = `
+        <div class="noticias-estado" role="alert">
+            <p>Não foi possível carregar as notícias.</p>
+            <button type="button" id="noticias-retry">Tentar novamente</button>
+        </div>`;
+    const btn = document.getElementById('noticias-retry');
+    if (btn) btn.addEventListener('click', (e) => { e.stopPropagation(); carregarNoticias(); });
+}
+
+async function carregarNoticias() {
+    mostrarSkeletonNoticias();
+
+    // Em ligações lentas, desistir ao fim de 15 s em vez de ficar em branco.
+    const controller = 'AbortController' in window ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
+
+    try {
+        const response = await fetch('/api/v1/news', controller ? { signal: controller.signal } : undefined);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        window.NOTICIAS_DATA = data.map(n => ({
+            id: n.id,
+            img: n.imagem,
+            titulo: n.titulo,
+            conteudo: n.conteudo,
+            blocos: n.blocos,
+            data: n.dataPublicacao,
+            imagens: n.resumo && n.resumo.startsWith('[{') ? JSON.parse(n.resumo) : []
+        }));
+        const container = document.getElementById('noticias-cards');
+        if (container) container.removeAttribute('aria-busy');
+        inicializarCarouselNoticias();
+        if (typeof configurarSwipe === 'function') configurarSwipe();
+    } catch (err) {
+        console.error('Falha ao buscar notícias:', err);
+        if (window.NOTICIAS_DATA && window.NOTICIAS_DATA.length) {
+            inicializarCarouselNoticias();
+        } else {
+            mostrarErroNoticias();
+        }
+    } finally {
+        if (timer) clearTimeout(timer);
+    }
+}
 
 const NOTICIAS_CONFIG = {
     itemsPorPagina: 3,
@@ -121,8 +159,10 @@ function renderizarPaginaNoticias(pagina) {
         const titulo = escapeHtmlNoticia(noticia.titulo);
         const idSeguro = encodeURIComponent(noticia.id);
         return `
-        <div class="card-blog" data-id="${idSeguro}">
-            <img id="img-card" src="${escapeHtmlNoticia(imgUrl)}" alt="${titulo}" loading="lazy" onerror="this.src='https://placehold.co/400x300/f4f6fb/9da3be?text=Erro+na+Imagem'">
+        <div class="card-blog img-loading" data-id="${idSeguro}">
+            <img id="img-card" src="${escapeHtmlNoticia(imgUrl)}" alt="${titulo}" loading="lazy" decoding="async"
+                onload="this.closest('.card-blog').classList.remove('img-loading')"
+                onerror="this.closest('.card-blog').classList.remove('img-loading');this.onerror=null;this.src='https://placehold.co/400x300/f4f6fb/9da3be?text=Imagem+indispon%C3%ADvel'">
             <section>
             <h4>${titulo}</h4> <br>
                 <a href="/noticia?id=${idSeguro}" class="btn-ver-mais">ver mais</a>

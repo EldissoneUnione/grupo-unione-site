@@ -13,6 +13,8 @@ const NEWS_LIST_SELECT = {
   updatedAt: true,
 };
 
+const { imageUrl, isGeneratedUrl, serveImage } = require('../utils/dataUriImage');
+
 const newsController = {
   async getAll(req, res) {
     try {
@@ -35,12 +37,13 @@ const newsController = {
         select: NEWS_LIST_SELECT,
         orderBy: { dataPublicacao: 'desc' }
       });
-      res.json(news);
+      res.json(news.map((n) => ({ ...n, imagem: imageUrl('/api/v1/news', n) })));
     } catch (error) {
       console.error(error);
       res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
+  getImage: serveImage(prisma.news),
   async getById(req, res) {
     try {
       const { id } = req.params;
@@ -78,6 +81,10 @@ const newsController = {
       const { categories, tags, agendadoPara, ...data } = req.body;
       
       const updateData = { ...data };
+      // Nunca gravar o URL da listagem por cima da imagem verdadeira.
+      if (isGeneratedUrl(updateData.imagem)) {
+        delete updateData.imagem;
+      }
       if (agendadoPara) updateData.agendadoPara = new Date(agendadoPara);
       if (data.status === 'agendada' && agendadoPara) {
         updateData.dataPublicacao = new Date(agendadoPara);

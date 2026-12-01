@@ -139,10 +139,10 @@ html {
 
 html,
 body {
+    /* Manter "hidden": a home (e o grupo) têm secções com position: sticky
+       que foram afinadas sem efeito sticky; "clip" activava-as e partia o
+       layout. As páginas com barra de chips usam "clip" em sections.css. */
     overflow-x: hidden;
-    /* "clip" corta o excesso horizontal tal como "hidden", mas sem criar um
-       contentor de scroll — o que permite usar position: sticky. */
-    overflow-x: clip;
     font-family: "Roboto", sans-serif;
     --rows: 22;
 }
@@ -3079,4 +3079,85 @@ footer {
 .manage-cookies {
     cursor: pointer;
     text-decoration: underline;
+}
+
+/* ─── Notícias: skeleton, imagem a carregar e estado de erro ───────────── */
+@keyframes gu-shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+.card-blog.is-skeleton,
+.card-blog.img-loading {
+    background: linear-gradient(100deg, #e4e4e4 30%, #f3f3f3 50%, #e4e4e4 70%);
+    background-size: 200% 100%;
+    animation: gu-shimmer 1.4s linear infinite;
+    cursor: default;
+}
+
+.card-blog.is-skeleton:hover {
+    transform: none;
+}
+
+.card-blog.is-skeleton section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: auto;
+    padding: 30px;
+}
+
+.card-blog .sk-line {
+    display: block;
+    height: 16px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.card-blog .sk-line--short { width: 60%; }
+
+.card-blog .sk-pill {
+    align-self: flex-end;
+    width: 96px;
+    height: 36px;
+    border-radius: 20px;
+    background: rgba(195, 54, 34, 0.25);
+}
+
+.card-blog #img-card {
+    transition: opacity 0.4s ease;
+}
+
+.card-blog.img-loading #img-card {
+    opacity: 0;
+}
+
+.noticias-estado {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-color2);
+    cursor: default;
+}
+
+.noticias-estado button {
+    padding: 12px 26px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--gradient);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-blog.is-skeleton,
+    .card-blog.img-loading {
+        animation: none;
+    }
 }

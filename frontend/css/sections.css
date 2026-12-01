@@ -10,6 +10,16 @@
     display: block;
 }
 
+/* A barra de chips precisa de position: sticky, que não funciona com
+   overflow-x: hidden no html/body. Só nas páginas que a têm (Áreas de
+   Negócios, Empreendimentos) se troca por "clip", que corta da mesma forma
+   sem criar um contentor de scroll. Não aplicar globalmente: a home tem
+   secções sticky que dependem do comportamento antigo. */
+html:has(.gu-chipbar),
+html:has(.gu-chipbar) body {
+    overflow-x: clip;
+}
+
 .gu-page section {
     display: block;
 }

@@ -93,6 +93,12 @@ function inicializarCarouselNoticias() {
     }
 }
 
+function escapeHtmlNoticia(valor) {
+    return String(valor == null ? '' : valor)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 function renderizarPaginaNoticias(pagina) {
     const container = document.getElementById('noticias-cards');
     const nextBtn = document.getElementById('next-noticias');
@@ -111,12 +117,15 @@ function renderizarPaginaNoticias(pagina) {
             ? noticia.img 
             : (noticia.img ? (noticia.img.startsWith('/') ? noticia.img : '/' + noticia.img) : 'https://placehold.co/400x300/f4f6fb/9da3be?text=Notícia');
         
+        // O título vem da API: escapar antes de o inserir no HTML.
+        const titulo = escapeHtmlNoticia(noticia.titulo);
+        const idSeguro = encodeURIComponent(noticia.id);
         return `
-        <div class="card-blog" data-id="${noticia.id}">
-            <img id="img-card" src="${imgUrl}" alt="${noticia.titulo}" loading="lazy" onerror="this.src='https://placehold.co/400x300/f4f6fb/9da3be?text=Erro+na+Imagem'">
+        <div class="card-blog" data-id="${idSeguro}">
+            <img id="img-card" src="${escapeHtmlNoticia(imgUrl)}" alt="${titulo}" loading="lazy" onerror="this.src='https://placehold.co/400x300/f4f6fb/9da3be?text=Erro+na+Imagem'">
             <section>
-            <h4>${noticia.titulo}</h4> <br>
-                <a href="#" class="btn-ver-mais">ver mais</a>
+            <h4>${titulo}</h4> <br>
+                <a href="/noticia?id=${idSeguro}" class="btn-ver-mais">ver mais</a>
             </section>
         </div>
         `;

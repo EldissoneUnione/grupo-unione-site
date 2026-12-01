@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
       buttons.forEach(btn => btn.classList.remove('active'));
       button.classList.add('active');
 
-      if (button.textContent.trim() === "Empresa") {
+      if (button.classList.contains("empresaBtn") || button.textContent.trim() === "Empresa") {
         inputEmpresa.classList.add('active');
       } else {
         inputEmpresa.classList.remove('active');
@@ -617,3 +617,141 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
+
+// ─── Formulário de contacto ───────────────────────────────────────────────
+// Os formulários "Fale conosco" existem em quase todas as páginas, com
+// marcação ligeiramente diferente entre elas. Os campos são identificados
+// pelo tipo (e não por id) e a mensagem é enviada para POST /api/v1/contacts.
+document.addEventListener('DOMContentLoaded', () => {
+  const forms = document.querySelectorAll('.contact-form form');
+  if (!forms.length) return;
+
+  const pageName = (document.title.split(' - ')[0] || 'Site').trim();
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  forms.forEach((form) => {
+    const empresaInput = form.querySelector('.empresa');
+    const nomeInput = Array.from(form.querySelectorAll('input[type="text"], input:not([type])'))
+      .find((el) => !el.classList.contains('empresa'));
+    const emailInput = form.querySelector('input[type="email"]');
+    const mensagemInput = form.querySelector('textarea');
+    const submitBtn = form.querySelector('[type="submit"]');
+    if (!nomeInput || !emailInput || !mensagemInput || !submitBtn) return;
+
+    if (empresaInput) {
+      empresaInput.type = 'text';
+      empresaInput.name = 'empresa';
+      empresaInput.setAttribute('aria-label', 'Empresa');
+    }
+    nomeInput.name = 'nome';
+    nomeInput.setAttribute('aria-label', 'Nome');
+    nomeInput.autocomplete = 'name';
+    nomeInput.maxLength = 120;
+    emailInput.name = 'email';
+    emailInput.setAttribute('aria-label', 'E-mail');
+    emailInput.autocomplete = 'email';
+    emailInput.maxLength = 160;
+    mensagemInput.name = 'mensagem';
+    mensagemInput.setAttribute('aria-label', 'Mensagem');
+    mensagemInput.maxLength = 5000;
+
+    // Campo-armadilha para bots: invisível para pessoas, preenchido por spam.
+    const honeypot = document.createElement('input');
+    honeypot.type = 'text';
+    honeypot.name = 'website';
+    honeypot.tabIndex = -1;
+    honeypot.autocomplete = 'off';
+    honeypot.setAttribute('aria-hidden', 'true');
+    honeypot.className = 'contact-hp';
+    form.appendChild(honeypot);
+
+    const status = document.createElement('p');
+    status.className = 'contact-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    form.appendChild(status);
+
+    const setStatus = (msg, type) => {
+      status.textContent = msg;
+      status.dataset.type = type || '';
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('', '');
+
+      const nome = nomeInput.value.trim();
+      const email = emailInput.value.trim();
+      const mensagem = mensagemInput.value.trim();
+      const isEmpresa = !!(empresaInput && empresaInput.classList.contains('active'));
+      const empresa = isEmpresa ? empresaInput.value.trim() : '';
+
+      if (nome.length < 2) { setStatus('Indique o seu nome.', 'error'); nomeInput.focus(); return; }
+      if (!EMAIL_RE.test(email)) { setStatus('Indique um e-mail válido.', 'error'); emailInput.focus(); return; }
+      if (mensagem.length < 10) { setStatus('A mensagem deve ter pelo menos 10 caracteres.', 'error'); mensagemInput.focus(); return; }
+      if (isEmpresa && !empresa) { setStatus('Indique o nome da empresa.', 'error'); empresaInput.focus(); return; }
+
+      const assunto = `Contacto via site (${pageName})` + (empresa ? ` — Empresa: ${empresa}` : ' — Particular');
+
+      submitBtn.disabled = true;
+      const originalLabel = submitBtn.textContent;
+      submitBtn.textContent = 'A enviar...';
+
+      try {
+        const res = await fetch('/api/v1/contacts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nome, email, assunto, mensagem, website: honeypot.value })
+        });
+        if (res.status === 429) throw new Error('rate');
+        if (!res.ok) throw new Error('http');
+        form.reset();
+        if (empresaInput) empresaInput.classList.remove('active');
+        setStatus('Mensagem enviada com sucesso. Entraremos em contacto brevemente.', 'success');
+      } catch (err) {
+        setStatus(err.message === 'rate'
+          ? 'Muitos envios seguidos. Tente novamente mais tarde.'
+          : 'Não foi possível enviar. Tente de novo ou escreva para unione@unioneafrica.com.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    });
+  });
+});
+
+// ─── Vídeo do POLIS: só descarrega quando a secção se aproxima do ecrã ───────
+// O ficheiro é pesado; carregá-lo à entrada da página atrasava tudo o resto.
+// Com "poupança de dados" activa ou movimento reduzido fica apenas o poster.
+document.addEventListener('DOMContentLoaded', () => {
+  const videos = document.querySelectorAll('video[data-src]');
+  if (!videos.length) return;
+
+  const conn = navigator.connection || {};
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (conn.saveData || reduceMotion) return;
+
+  const load = (video) => {
+    video.src = video.dataset.src;
+    video.removeAttribute('data-src');
+    video.preload = 'auto';
+    const p = video.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach(load);
+    return;
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        load(entry.target);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '300px 0px' });
+
+  videos.forEach((v) => io.observe(v));
+});

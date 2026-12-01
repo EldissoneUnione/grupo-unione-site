@@ -25,7 +25,7 @@ const authMiddleware = async (req, res, next) => {
     req.user = user;
     next();
   } catch (error) {
-    res.status(401).json({ message: 'Token inválido', error: error.message });
+    res.status(401).json({ message: 'Token inválido' });
   }
 };
 

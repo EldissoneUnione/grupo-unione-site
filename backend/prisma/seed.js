@@ -8,12 +8,19 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('Seeding database...');
 
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPassword || adminPassword.length < 12) {
+    throw new Error('Defina ADMIN_PASSWORD no .env (mínimo 12 caracteres) antes de correr o seed.');
+  }
+
   // Clear existing data
   await prisma.banner.deleteMany({});
   await prisma.company.deleteMany({});
   await prisma.user.deleteMany({});
 
-  const hashedPassword = await bcrypt.hash('GPUnione2020', 10);
+  // A senha inicial do admin vem do .env (ADMIN_PASSWORD) e nunca do código,
+  // para não ficar exposta no repositório.
+  const hashedPassword = await bcrypt.hash(adminPassword, 12);
 
   await prisma.user.create({
     data: {

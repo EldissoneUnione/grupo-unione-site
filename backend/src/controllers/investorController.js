@@ -7,7 +7,7 @@ const investorController = {
       const investors = await prisma.investor.findMany({ orderBy: { createdAt: 'desc' } });
       res.json(investors);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async getById(req, res) {
@@ -17,7 +17,7 @@ const investorController = {
       if (!investor) return res.status(404).json({ message: 'Investidor não encontrado' });
       res.json(investor);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async create(req, res) {
@@ -25,7 +25,7 @@ const investorController = {
       const investor = await prisma.investor.create({ data: req.body });
       res.status(201).json(investor);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async update(req, res) {
@@ -37,7 +37,7 @@ const investorController = {
       });
       res.json(investor);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async delete(req, res) {
@@ -46,7 +46,7 @@ const investorController = {
       await prisma.investor.delete({ where: { id: parseInt(id) } });
       res.json({ message: 'Investidor deletado com sucesso' });
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   }
 };

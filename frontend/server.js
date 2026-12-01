@@ -40,7 +40,14 @@ function setupProxy(route) {
       port: 3000,
       path: req.originalUrl,
       method: req.method,
-      headers: req.headers
+      // X-Forwarded-For leva o IP real do visitante até à API (usado pelo
+      // limitador de pedidos do login e do formulário de contacto).
+      headers: {
+        ...req.headers,
+        'x-forwarded-for': req.headers['x-forwarded-for']
+          ? `${req.headers['x-forwarded-for']}, ${req.socket.remoteAddress}`
+          : req.socket.remoteAddress,
+      }
     };
 
     const proxyReq = http.request(options, (proxyRes) => {
@@ -77,7 +84,19 @@ app.use((req, res, next) => {
 });
 
 // ─── Static assets (deve vir ANTES das rotas de fallback) ──────────────────
-app.use(express.static(root));
+// Imagens, vídeos, PDFs e fontes mudam raramente: cache de 7 dias no browser.
+// HTML, CSS e JS ficam com revalidação (ETag) para as alterações aparecerem
+// logo após cada publicação.
+const LONG_CACHE = /\.(jpe?g|png|webp|avif|gif|svg|ico|mp4|webm|pdf|woff2?)$/i;
+app.use(express.static(root, {
+  setHeaders(res, filePath) {
+    if (LONG_CACHE.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=604800');
+    } else {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  }
+}));
 
 // ─── Rota raiz ──────────────────────────────────────────────────────────────
 addRoute('/', path.join(root, 'index.html'));

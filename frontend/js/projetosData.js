@@ -14,7 +14,7 @@ window.PROJETOS_DATA = [
   },
   {
     id: 2,
-    img: "assets/Imagens/Projeto 2/Granja_Área Interior_4.png",
+    img: "assets/Imagens/Projeto 2/Granja_Área Interior_4.jpg",
     titulo: "Granja de Suínos: Humpata, Huíla",
     conteudo: `
       <p>Modernização da granja com tecnologia de ponta para produção sustentável de suínos, promovendo segurança alimentar e geração de empregos.</p>

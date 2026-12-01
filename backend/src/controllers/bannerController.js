@@ -7,7 +7,7 @@ const bannerController = {
       const banners = await prisma.banner.findMany({ orderBy: { ordem: 'asc' } });
       res.json(banners);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async getById(req, res) {
@@ -17,7 +17,7 @@ const bannerController = {
       if (!banner) return res.status(404).json({ message: 'Banner não encontrado' });
       res.json(banner);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async create(req, res) {
@@ -25,7 +25,7 @@ const bannerController = {
       const banner = await prisma.banner.create({ data: req.body });
       res.status(201).json(banner);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async update(req, res) {
@@ -37,7 +37,7 @@ const bannerController = {
       });
       res.json(banner);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async delete(req, res) {
@@ -46,7 +46,7 @@ const bannerController = {
       await prisma.banner.delete({ where: { id: parseInt(id) } });
       res.json({ message: 'Banner deletado com sucesso' });
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   }
 };

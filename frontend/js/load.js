@@ -107,10 +107,10 @@ function runIntroAnimation() {
 
                     let logoImg = "";
                     if (window.innerWidth <= 768) {
-                        logoImg = `<img src="assets/logo/Grupo-Unione_Logo.png" alt="Logo mobile"
+                        logoImg = `<img src="/assets/logo/Grupo-Unione_Logo.png" alt="Grupo Unione"
                                        style="height:100%; width:auto;" />`;
                     } else {
-                        logoImg = `<img src="assets/logo/Grupo-Unione_Logotipo.png" alt="Logo desktop"
+                        logoImg = `<img src="/assets/logo/Grupo-Unione_Logotipo.png" alt="Grupo Unione"
                                        style="height:100%; width:auto;" />`;
                     }
                     logoContent.innerHTML = logoImg;
@@ -127,13 +127,14 @@ function runIntroAnimation() {
 
 window.addEventListener('DOMContentLoaded', () => {
     const logoContent = document.querySelector('.logo-content');
+    if (!logoContent) return; // páginas internas têm o seu próprio logótipo
 
     let logoImg = "";
     if (window.innerWidth <= 768) {
-        logoImg = `<img src="assets/logo/Grupo-Unione_Logo.png" alt="Logo mobile"
+        logoImg = `<img src="/assets/logo/Grupo-Unione_Logo.png" alt="Grupo Unione"
                                        style="height:100%; width:auto;" />`;
     } else {
-        logoImg = `<img src="assets/logo/Grupo-Unione_Logotipo.png" alt="Logo desktop"
+        logoImg = `<img src="/assets/logo/Grupo-Unione_Logotipo.png" alt="Grupo Unione"
                                        style="height:100%; width:auto;" />`;
     }
     logoContent.innerHTML = logoImg;

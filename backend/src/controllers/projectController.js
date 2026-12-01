@@ -7,7 +7,7 @@ const projectController = {
       const projects = await prisma.project.findMany({ include: { company: true } });
       res.json(projects);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async getById(req, res) {
@@ -20,7 +20,7 @@ const projectController = {
       if (!project) return res.status(404).json({ message: 'Projeto não encontrado' });
       res.json(project);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async create(req, res) {
@@ -31,7 +31,7 @@ const projectController = {
       });
       res.status(201).json(project);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async update(req, res) {
@@ -44,7 +44,7 @@ const projectController = {
       });
       res.json(project);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async delete(req, res) {
@@ -53,7 +53,7 @@ const projectController = {
       await prisma.project.delete({ where: { id: parseInt(id) } });
       res.json({ message: 'Projeto deletado com sucesso' });
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   }
 };

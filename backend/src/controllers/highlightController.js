@@ -7,7 +7,7 @@ const highlightController = {
       const highlights = await prisma.highlight.findMany({ orderBy: { ordem: 'asc' } });
       res.json(highlights);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async getById(req, res) {
@@ -17,7 +17,7 @@ const highlightController = {
       if (!highlight) return res.status(404).json({ message: 'Destaque não encontrado' });
       res.json(highlight);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async create(req, res) {
@@ -25,7 +25,7 @@ const highlightController = {
       const highlight = await prisma.highlight.create({ data: req.body });
       res.status(201).json(highlight);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async update(req, res) {
@@ -37,7 +37,7 @@ const highlightController = {
       });
       res.json(highlight);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async delete(req, res) {
@@ -46,7 +46,7 @@ const highlightController = {
       await prisma.highlight.delete({ where: { id: parseInt(id) } });
       res.json({ message: 'Destaque deletado com sucesso' });
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   }
 };

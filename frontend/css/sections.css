@@ -1,0 +1,922 @@
+/* =====================================================================
+   Componentes partilhados das páginas Áreas de Negócios, Empreendimentos
+   e Investidores. Usa apenas os tokens de :root (style.css) para manter
+   a identidade: vermelho #C33622, vermelho escuro #912B1C, dourado
+   #F7A600, cantos de 50px e o painel que "sobe" sobre o hero.
+   ===================================================================== */
+
+.gu-page {
+    width: 100%;
+    display: block;
+}
+
+.gu-page section {
+    display: block;
+}
+
+/* ---------- Hero ---------- */
+.gu-hero {
+    position: relative;
+    min-height: 72vh;
+    padding: 180px 8% 130px;
+    display: flex !important;
+    align-items: flex-end;
+    color: var(--white);
+    background-size: cover;
+    background-position: center;
+    isolation: isolate;
+}
+
+.gu-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, rgba(20, 12, 10, 0.85) 0%, rgba(20, 12, 10, 0.55) 45%, rgba(20, 12, 10, 0.15) 100%),
+        linear-gradient(0deg, rgba(20, 12, 10, 0.6) 0%, rgba(20, 12, 10, 0) 40%);
+}
+
+.gu-hero__inner {
+    max-width: 760px;
+}
+
+.gu-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+    opacity: 0.85;
+}
+
+.gu-breadcrumb li + li::before {
+    content: '›';
+    margin-right: 8px;
+}
+
+.gu-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.gu-breadcrumb a:hover {
+    color: var(--text-color4);
+}
+
+.gu-eyebrow {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-color4);
+    margin-bottom: 16px;
+}
+
+.gu-hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: 22px;
+    color: var(--white);
+}
+
+.gu-hero p {
+    font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+    line-height: 1.55;
+    font-weight: 300;
+    max-width: 640px;
+}
+
+.gu-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+}
+
+/* ---------- Botões ---------- */
+.gu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+    cursor: pointer;
+}
+
+.gu-btn--primary {
+    background: var(--gradient);
+    color: var(--white);
+}
+
+.gu-btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(195, 54, 34, 0.35);
+}
+
+.gu-btn--ghost {
+    border-color: rgba(255, 255, 255, 0.75);
+    color: var(--white);
+}
+
+.gu-btn--ghost:hover {
+    background: var(--white);
+    color: var(--text-color);
+}
+
+.gu-btn--outline {
+    border-color: var(--text-color);
+    color: var(--text-color);
+    background: transparent;
+}
+
+.gu-btn--outline:hover {
+    background: var(--text-color);
+    color: var(--white);
+}
+
+.gu-btn:focus-visible,
+.gu-chip:focus-visible,
+.gu-card a:focus-visible {
+    outline: 3px solid var(--text-color4);
+    outline-offset: 3px;
+}
+
+/* ---------- Painel que sobe sobre o hero (assinatura do site) ---------- */
+.gu-panel {
+    position: relative;
+    z-index: 2;
+    margin-top: calc(var(--border2) * -1);
+    background: var(--bg-body);
+    border-top-left-radius: var(--border2);
+    border-top-right-radius: var(--border2);
+    padding: 70px 8% 40px;
+}
+
+.gu-section {
+    padding: 70px 8%;
+}
+
+.gu-section--white {
+    background: var(--white);
+}
+
+.gu-section--dark {
+    background: var(--text-color2);
+    color: var(--white);
+}
+
+.gu-head {
+    max-width: 780px;
+    margin-bottom: 44px;
+}
+
+.gu-head--center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.gu-head h2 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 1.1;
+    color: var(--text-color);
+    margin-bottom: 16px;
+}
+
+.gu-section--dark .gu-head h2 {
+    color: var(--white);
+}
+
+.gu-head p {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: #555;
+}
+
+.gu-section--dark .gu-head p {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- Números ---------- */
+.gu-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--gray);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.gu-stat {
+    background: var(--white);
+    padding: 30px 26px;
+}
+
+.gu-stat strong {
+    display: block;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    line-height: 1;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 10px;
+}
+
+.gu-stat span {
+    color: #555;
+    font-size: 0.98rem;
+    line-height: 1.4;
+}
+
+/* ---------- Chips (navegação / filtros) ---------- */
+.gu-chipbar {
+    position: sticky;
+    top: 110px;
+    z-index: 5;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 14px 8%;
+    margin: 0 -8% 10px;
+    background: var(--bg-body);
+    scrollbar-width: none;
+}
+
+.gu-chipbar::-webkit-scrollbar {
+    display: none;
+}
+
+.gu-chip {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid #d9d9d9;
+    background: var(--white);
+    color: var(--text-color2);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    font-family: inherit;
+}
+
+.gu-chip:hover {
+    border-color: var(--text-color);
+    color: var(--text-color);
+}
+
+.gu-chip.is-active {
+    background: var(--gradient);
+    border-color: transparent;
+    color: var(--white);
+}
+
+.gu-chip small {
+    font-size: 0.78rem;
+    opacity: 0.75;
+}
+
+/* ---------- Áreas de negócio ---------- */
+.gu-area {
+    display: grid !important;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 60px;
+    align-items: center;
+    padding: 70px 0;
+    border-bottom: 1px solid #e3e3e3;
+    scroll-margin-top: 190px;
+}
+
+.gu-area:last-of-type {
+    border-bottom: 0;
+}
+
+.gu-area:nth-of-type(even) .gu-area__media {
+    order: -1;
+}
+
+.gu-area__num {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text-color4);
+    margin-bottom: 10px;
+}
+
+.gu-area h2 {
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+    line-height: 1.1;
+    color: var(--text-color);
+    margin-bottom: 16px;
+}
+
+.gu-area__lead {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: #444;
+    margin-bottom: 24px;
+}
+
+.gu-checklist {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    margin-bottom: 28px;
+}
+
+.gu-checklist li {
+    position: relative;
+    padding-left: 30px;
+    font-size: 0.97rem;
+    line-height: 1.45;
+    color: var(--text-color2);
+}
+
+.gu-checklist li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(195, 54, 34, 0.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C33622' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+
+.gu-area__companies {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.gu-area__companies > span {
+    font-size: 0.85rem;
+    color: var(--light-gray);
+    margin-right: 4px;
+}
+
+.gu-company-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid #e0e0e0;
+    color: var(--text-color2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.gu-company-link::after {
+    content: '→';
+    color: var(--text-color);
+    transition: transform 0.2s ease;
+}
+
+.gu-company-link:hover {
+    border-color: var(--text-color);
+}
+
+.gu-company-link:hover::after {
+    transform: translateX(3px);
+}
+
+.gu-area__media {
+    position: relative;
+}
+
+.gu-area__media::before {
+    content: '';
+    position: absolute;
+    inset: 18px -18px -18px 18px;
+    border-radius: 28px;
+    background: var(--gradient);
+    opacity: 0.14;
+    z-index: 0;
+}
+
+.gu-area__media img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Cards (projetos / oportunidades / pilares) ---------- */
+.gu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+}
+
+.gu-grid--4 {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.gu-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+}
+
+.gu-card[hidden] {
+    display: none;
+}
+
+.gu-card__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--gray);
+}
+
+.gu-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gu-card:hover .gu-card__media img {
+    transform: scale(1.05);
+}
+
+.gu-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: var(--white);
+    color: var(--text-color2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.gu-badge::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 7px;
+    background: currentColor;
+    vertical-align: 1px;
+}
+
+.gu-badge--live { color: #2b8440; }
+.gu-badge--soon { color: #d98a00; }
+.gu-badge--plan { color: var(--text-color); }
+
+.gu-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px 26px 26px;
+}
+
+.gu-card__tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-color4);
+    margin-bottom: 8px;
+}
+
+.gu-card h3 {
+    font-size: 1.3rem;
+    line-height: 1.25;
+    color: var(--text-color2);
+    margin-bottom: 10px;
+}
+
+.gu-card p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 0.97rem;
+    margin-bottom: 16px;
+}
+
+.gu-meta {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.gu-meta i {
+    width: 18px;
+    color: var(--text-color);
+    margin-right: 6px;
+}
+
+.gu-card__link {
+    margin-top: auto;
+    align-self: flex-start;
+    color: var(--text-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.gu-card__link::after {
+    content: ' →';
+}
+
+.gu-card__link:hover {
+    text-decoration: underline;
+}
+
+/* Pilar (ícone + texto, sem imagem) */
+.gu-pillar {
+    padding: 32px 28px;
+    border-radius: 24px;
+    background: var(--white);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.gu-pillar__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--gradient);
+    color: var(--white);
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+.gu-pillar h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: var(--text-color2);
+}
+
+.gu-pillar p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 0.97rem;
+}
+
+/* ---------- Destaque (POLIS) ---------- */
+.gu-feature {
+    display: grid !important;
+    grid-template-columns: 1.1fr 1fr;
+    /* style.css centra o conteúdo de todas as <section>; aqui a imagem tem de
+       ocupar a altura total do cartão. */
+    align-items: stretch !important;
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--text-color2);
+    color: var(--white);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+}
+
+.gu-feature__media {
+    position: relative;
+    min-height: 380px;
+}
+
+.gu-feature__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gu-feature__body {
+    padding: 48px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.gu-feature__body h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.15;
+    margin-bottom: 16px;
+}
+
+.gu-feature__body p {
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.65;
+    margin-bottom: 14px;
+}
+
+.gu-feature__logo {
+    width: 150px;
+    max-width: 60%;
+    height: auto;
+    margin-bottom: 18px;
+}
+
+/* ---------- Cadeia de valor (ecossistema) ---------- */
+.gu-chain {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+    counter-reset: chain;
+}
+
+.gu-chain li {
+    position: relative;
+    padding: 26px 22px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    counter-increment: chain;
+}
+
+.gu-chain li::before {
+    content: counter(chain, decimal-leading-zero);
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-color4);
+    margin-bottom: 10px;
+}
+
+.gu-chain h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+}
+
+.gu-chain a {
+    display: block;
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    font-size: 0.93rem;
+    line-height: 1.7;
+}
+
+.gu-chain a:hover {
+    color: var(--text-color4);
+}
+
+/* ---------- Documentos ---------- */
+.gu-doc {
+    display: flex !important;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 26px;
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    text-decoration: none;
+    color: var(--text-color2);
+    transition: transform 0.25s ease;
+}
+
+.gu-doc:hover {
+    transform: translateY(-3px);
+}
+
+.gu-doc i.fa-file-pdf {
+    font-size: 2rem;
+    color: var(--text-color);
+}
+
+.gu-doc strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.gu-doc span {
+    font-size: 0.88rem;
+    color: var(--light-gray);
+}
+
+.gu-doc .fa-download {
+    margin-left: auto;
+    color: var(--text-color);
+}
+
+/* ---------- Faixa CTA ---------- */
+.gu-cta {
+    /* style.css dá width:100% a todas as <section>; com margens laterais isso
+       empurrava a faixa para fora do ecrã. */
+    width: auto !important;
+    max-width: 100%;
+    margin: 30px 8% 80px;
+    padding: 56px 48px;
+    border-radius: var(--border2);
+    background: var(--gradient);
+    color: var(--white);
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.gu-cta h2 {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    line-height: 1.15;
+    margin-bottom: 8px;
+}
+
+.gu-cta p {
+    opacity: 0.88;
+    max-width: 560px;
+    line-height: 1.6;
+}
+
+.gu-cta > div:first-child {
+    flex: 1 1 420px;
+    min-width: 0;
+}
+
+.gu-cta .gu-actions {
+    flex: 0 0 auto;
+    margin-top: 0 !important;
+}
+
+.gu-cta .gu-btn--ghost:hover {
+    color: var(--text-color-black);
+}
+
+.gu-empty {
+    display: none;
+    padding: 40px;
+    text-align: center;
+    color: #777;
+}
+
+.gu-empty.is-visible {
+    display: block;
+}
+
+/* ---------- Animação de entrada ---------- */
+.gu-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.gu-reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gu-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .gu-card,
+    .gu-card__media img,
+    .gu-btn {
+        transition: none;
+    }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1024px) {
+    .gu-area {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 50px 0;
+    }
+
+    .gu-area:nth-of-type(even) .gu-area__media {
+        order: 0;
+    }
+
+    .gu-area__media {
+        order: -1;
+    }
+
+    .gu-feature {
+        grid-template-columns: 1fr;
+    }
+
+    .gu-feature__media {
+        min-height: 260px;
+    }
+}
+
+@media (max-width: 768px) {
+    .gu-hero {
+        min-height: 64vh;
+        padding: 140px 20px 100px;
+    }
+
+    .gu-panel {
+        margin-top: -30px;
+        border-top-left-radius: 30px;
+        border-top-right-radius: 30px;
+        padding: 44px 16px 20px;
+    }
+
+    .gu-section {
+        padding: 50px 16px;
+    }
+
+    .gu-chipbar {
+        top: 80px;
+        padding: 12px 16px;
+        margin: 0 -16px 10px;
+    }
+
+    .gu-area {
+        scroll-margin-top: 150px;
+    }
+
+    .gu-checklist {
+        grid-template-columns: 1fr;
+    }
+
+    .gu-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gu-stat {
+        padding: 22px 18px;
+    }
+
+    .gu-stat span {
+        font-size: 0.88rem;
+    }
+
+    .gu-area__media::before {
+        inset: 10px -10px -10px 10px;
+    }
+
+    .gu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gu-feature__body {
+        padding: 32px 24px;
+    }
+
+    .gu-cta {
+        margin: 20px 16px 50px;
+        padding: 40px 24px;
+        border-radius: 30px;
+    }
+
+    .gu-cta > div:first-child {
+        flex-basis: 100%;
+    }
+
+    .gu-cta .gu-actions {
+        flex: 1 1 100%;
+        flex-direction: column;
+    }
+
+    .gu-cta .gu-btn {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .gu-doc {
+        flex-wrap: wrap;
+    }
+}

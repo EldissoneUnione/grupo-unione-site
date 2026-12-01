@@ -38,7 +38,7 @@ const newsController = {
       res.json(news);
     } catch (error) {
       console.error(error);
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async getById(req, res) {
@@ -51,7 +51,7 @@ const newsController = {
       res.json(newsItem);
     } catch (error) {
       console.error(error);
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async create(req, res) {
@@ -69,7 +69,7 @@ const newsController = {
       res.status(201).json(newsItem);
     } catch (error) {
       console.error(error);
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async update(req, res) {
@@ -90,7 +90,7 @@ const newsController = {
       res.json(newsItem);
     } catch (error) {
       console.error(error);
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async delete(req, res) {
@@ -100,7 +100,7 @@ const newsController = {
       res.json({ message: 'Notícia deletada com sucesso' });
     } catch (error) {
       console.error(error);
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   }
 };

@@ -9,7 +9,7 @@ const companyController = {
       });
       res.json(companies);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
 
@@ -25,7 +25,7 @@ const companyController = {
       }
       res.json(company);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
 
@@ -34,7 +34,7 @@ const companyController = {
       const company = await prisma.company.create({ data: req.body });
       res.status(201).json(company);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
 
@@ -47,7 +47,7 @@ const companyController = {
       });
       res.json(company);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
 
@@ -57,7 +57,7 @@ const companyController = {
       await prisma.company.delete({ where: { id: parseInt(id) } });
       res.json({ message: 'Empresa deletada com sucesso' });
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
 };

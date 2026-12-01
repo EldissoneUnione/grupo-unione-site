@@ -7,7 +7,7 @@ const partnerController = {
       const partners = await prisma.partner.findMany({ orderBy: { createdAt: 'desc' } });
       res.json(partners);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async getById(req, res) {
@@ -17,7 +17,7 @@ const partnerController = {
       if (!partner) return res.status(404).json({ message: 'Parceiro não encontrado' });
       res.json(partner);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async create(req, res) {
@@ -25,7 +25,7 @@ const partnerController = {
       const partner = await prisma.partner.create({ data: req.body });
       res.status(201).json(partner);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async update(req, res) {
@@ -37,7 +37,7 @@ const partnerController = {
       });
       res.json(partner);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async delete(req, res) {
@@ -46,7 +46,7 @@ const partnerController = {
       await prisma.partner.delete({ where: { id: parseInt(id) } });
       res.json({ message: 'Parceiro deletado com sucesso' });
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   }
 };

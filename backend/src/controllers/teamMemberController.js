@@ -7,7 +7,7 @@ const teamMemberController = {
       const teamMembers = await prisma.teamMember.findMany({ include: { company: true } });
       res.json(teamMembers);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async getById(req, res) {
@@ -20,7 +20,7 @@ const teamMemberController = {
       if (!teamMember) return res.status(404).json({ message: 'Membro da equipe não encontrado' });
       res.json(teamMember);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async create(req, res) {
@@ -31,7 +31,7 @@ const teamMemberController = {
       });
       res.status(201).json(teamMember);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async update(req, res) {
@@ -44,7 +44,7 @@ const teamMemberController = {
       });
       res.json(teamMember);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
   async delete(req, res) {
@@ -53,7 +53,7 @@ const teamMemberController = {
       await prisma.teamMember.delete({ where: { id: parseInt(id) } });
       res.json({ message: 'Membro da equipe deletado com sucesso' });
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   }
 };

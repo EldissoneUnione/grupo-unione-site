@@ -10,80 +10,10 @@
     <title>Áreas de Negócios - Grupo Unione</title>
     <link rel="icon" href="../public/Grupo-Unione_Logotipo.ico" type="image/x-icon">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/sections.css">
     <link rel="preload" href="../css/responsivStyle.css" as="style" onload="this.rel='stylesheet'">
     <link rel="preload" href="../css/load.css" as="style" onload="this.rel='stylesheet'">
     <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.rel='stylesheet'">
-    <style>
-        .hero-areas {
-            background-color: #f4f4f4;
-            padding: 100px 20px;
-            text-align: center;
-            flex-direction: column;
-        }
-
-        .hero-areas p {
-            font-size: 1.2rem;
-            color: #666;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .area-section {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 80px 10%;
-            gap: 50px;
-            border: none;
-        }
-
-        .area-section:nth-child(even) {
-            flex-direction: row-reverse;
-            background-color: #f9f9f9;
-        }
-
-        .area-info {
-            flex: 1;
-        }
-
-        .area-info h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            color: #b52e0f;
-        }
-
-        .area-info p {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            color: #444;
-        }
-
-        .area-img {
-            flex: 1;
-        }
-
-        .area-img img {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .area-img img:hover {
-            transform: scale(1.02);
-        }
-
-        @media (max-width: 768px) {
-            .area-section {
-                flex-direction: column !important;
-                padding: 50px 20px;
-            }
-
-            .hero-areas h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -153,7 +83,7 @@
                 </label>
 
                 <button id="searchNav" class="search-button" aria-label="Pesquisar">
-                    <i aria-hidden="true" aria-hidden="true" id="search-icon"><img src="../assets/icons/search_thin.svg"
+                    <i aria-hidden="true" id="search-icon"><img src="../assets/icons/search_thin.svg"
                             alt="search"></i>
                 </button>
             </div>
@@ -168,9 +98,9 @@
         <div class="search-conteiner">
             <div class="search-top">
                 <button id="search" class="search-button" aria-label="Pesquisar">
-                    <i aria-hidden="true" aria-hidden="true" id="search-icon"><img src="../assets/icons/search_thin.svg"
+                    <i aria-hidden="true" class="search-icon"><img src="../assets/icons/search_thin.svg"
                             alt="search"></i>
-                    <input type="text" placeholder="Pesquisar sobre..." id="search-input">
+                    <input type="text" placeholder="Pesquisar sobre..." id="search-input" class="search-input">
 
                     <svg class="close-btn" id="FeicharBtn" viewBox="0 0 24 24" width="18" height="18" fill="white">
                         <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -196,230 +126,319 @@
                 <a href="/Contactos">Contactos</a>
             </nav>
             <div class="search-menu">
-                <button id="search" class="search-button" aria-label="Pesquisar">
-                    <i aria-hidden="true" aria-hidden="true" id="search-icon"><img src="../assets/icons/search_thin.svg"
+                <button id="search-2" class="search-button" aria-label="Pesquisar">
+                    <i aria-hidden="true" class="search-icon"><img src="../assets/icons/search_thin.svg"
                             alt="search"></i>
-                    <input type="text" placeholder="Pesquisar sobre..." id="search-input">
+                    <input type="text" placeholder="Pesquisar sobre..." id="search-input-2" class="search-input">
                 </button>
             </div>
 
         </div>
     </header>
 
-    <main class="areas-content">
-        <section class="hero-areas">
-            <h1 class="titulo" data-translate="areas-negocios">Áreas de Negócios</h1>
-        </section>
-
-        <section id="saude" class="area-section">
-            <div class="area-info">
-                <h2 data-translate="SAÚDE">Saúde</h2>
-                <p>Comprometidos com o bem-estar da comunidade, investimos em infraestruturas e serviços de saúde de
-                    alta qualidade, garantindo acesso e atendimento humanizado.</p>
-                <ul>
-                    <li>Consultas Médicas Gerais e Especialidades Clínicas</li>
-                    <li>Exames Laboratoriais e Diagnóstico por Imagem</li>
-                    <li>Psicologia, Psiquiatria e Terapias Integrativas</li>
-                    <li>Nutrição, Saúde Preventiva e Medicina Funcional</li>
-                    <li>Banco de Urgência com Atendimento Médico 24h</li>
-                    <li>Bloco Operatório para Cirurgias Eletivas e Ambulatoriais</li>
-                    <li>Medicina Ocupacional e Programas de Saúde Corporativa</li>
-                </ul>
-            </div>
-            <div class="area-img">
-                <img src="../assets/Imagens/Areas/3_Área Negócio_Saúde_Op.1.jpeg" alt="Saúde">
+    <main class="gu-page">
+        <section class="gu-hero" style="background-image: url('../assets/Imagens/Areas/1_Área Negócio_Agroindústria_Op.2.jpg');">
+            <div class="gu-hero__inner">
+                <ol class="gu-breadcrumb" aria-label="Localização">
+                    <li><a href="/">Início</a></li>
+                    <li aria-current="page">Áreas de Negócios</li>
+                </ol>
+                <span class="gu-eyebrow">Um ecossistema integrado</span>
+                <h1 data-translate="areas-negocios">Áreas de Negócios</h1>
+                <p>12 áreas que se complementam — da construção à energia, da agroindústria à educação e à
+                    saúde — com o POLIS, na Humpata, como centro de desenvolvimento.</p>
+                <div class="gu-actions">
+                    <a class="gu-btn gu-btn--primary" href="#saude">Explorar áreas</a>
+                    <a class="gu-btn gu-btn--ghost" href="/empresas">Ver empresas do grupo</a>
+                </div>
             </div>
         </section>
 
-        <section id="telecomunicacoes" class="area-section">
-            <div class="area-info">
-                <h2 data-translate="TELECOMUNICAÇÕES">Telecomunicações</h2>
-                <p>Conectando pessoas e negócios através de soluções tecnológicas avançadas em telecomunicações,
-                    reduzindo distâncias e promovendo a integração.</p>
-                <ul>
-                    <li>Implementação de Redes de Fibra Óptica</li>
-                    <li>Monitorização e Sistemas de Acesso</li>
-                    <li>Projetos Técnicos e Consultoria Especializada</li>
-                    <li>Redes Estruturadas e Cablagem Inteligente</li>
-                    <li>Sistemas de Rádio Frequência</li>
-                    <li>Infraestruturas de Suporte e Data Centers</li>
-                </ul>
+        <div class="gu-panel">
+            <div class="gu-stats gu-reveal" aria-label="O grupo em números">
+                <div class="gu-stat"><strong data-count="2005">2005</strong><span>Ano de fundação do Grupo Unione</span></div>
+                <div class="gu-stat"><strong data-count="11">11</strong><span>Empresas do grupo</span></div>
+                <div class="gu-stat"><strong data-count="12">12</strong><span>Áreas de negócio</span></div>
+                <div class="gu-stat"><strong>POLIS</strong><span>Polo de Desenvolvimento Integrado da Humpata</span></div>
             </div>
-            <div class="area-img">
-                <img src="../assets/Imagens/Areas/9_Área Negócio_Telecomunicações.jpg" alt="Telecomunicações">
-            </div>
-        </section>
 
-        <section id="ensino" class="area-section">
-            <div class="area-info">
-                <h2 data-translate="ENSINO">Ensino</h2>
-                <p>Investimos na educação técnica e profissionalizante como pilar fundamental para o desenvolvimento
-                    social e econômico, preparando as futuras gerações.</p>
-                <ul>
-                    <li>Ensino Dual: formação teórica aliada à prática em ambiente profissional real</li>
-                    <li>Laboratórios, oficinas e equipamentos atualizados</li>
-                    <li>Parcerias com empresas dos setores industrial, agrícola e energético</li>
-                    <li>Foco em empregabilidade, empreendedorismo e inovação técnica</li>
-                </ul>
-            </div>
-            <div class="area-img">
-                <img src="../assets/Imagens/Areas/4_Área Negócio_Educação Técnica.jpeg" alt="Ensino">
-            </div>
-        </section>
+            <nav class="gu-chipbar" data-anchor-nav aria-label="Áreas de negócio">
+                <a class="gu-chip" href="#saude">Saúde</a>
+                <a class="gu-chip" href="#telecomunicacoes">Telecom</a>
+                <a class="gu-chip" href="#ensino">Ensino</a>
+                <a class="gu-chip" href="#agropecuaria">Agropecuária</a>
+                <a class="gu-chip" href="#consultoria">Consultoria</a>
+                <a class="gu-chip" href="#energia">Energia</a>
+                <a class="gu-chip" href="#hotelaria">Hotelaria</a>
+                <a class="gu-chip" href="#construcao">Construção</a>
+                <a class="gu-chip" href="#metalomecanica">Metalomecânica</a>
+                <a class="gu-chip" href="#carpintaria">Carpintaria</a>
+                <a class="gu-chip" href="#industria-mecanica">Ind. Mecânica</a>
+                <a class="gu-chip" href="#juridico">Jurídico</a>
+            </nav>
 
-        <section id="agropecuaria" class="area-section">
-            <div class="area-info">
-                <h2 data-translate="AGROPECUÁRIA">Agropecuária</h2>
-                <p>Desenvolvemos projetos agroindustriais sustentáveis, contribuindo para a segurança alimentar e o
-                    crescimento do setor primário.</p>
-                <ul>
-                    <li>Produção, Abate e Transformação de Carne de Suíno</li>
-                    <li>Produção e Comercialização de Plantas Ornamentais</li>
-                    <li>Produção Agrícola e Comercialização de Legumes e Produtos Desidratados</li>
-                </ul>
-            </div>
-            <div class="area-img">
-                <img src="../assets/Imagens/Areas/1_Área Negócio_Agroindústria_Op.1.jpeg" alt="Agropecuária">
-            </div>
-        </section>
+            <article id="saude" class="gu-area gu-reveal">
+                <div class="gu-area__text">
+                    <span class="gu-area__num">01 / 12</span>
+                    <h2>Saúde</h2>
+                    <p class="gu-area__lead">Comprometidos com o bem-estar da comunidade, investimos em infraestruturas e serviços de saúde de alta qualidade, garantindo acesso e atendimento humanizado.</p>
+                    <ul class="gu-checklist">
+                        <li>Consultas Médicas Gerais e Especialidades Clínicas</li>
+                        <li>Exames Laboratoriais e Diagnóstico por Imagem</li>
+                        <li>Psicologia, Psiquiatria e Terapias Integrativas</li>
+                        <li>Nutrição, Saúde Preventiva e Medicina Funcional</li>
+                        <li>Banco de Urgência com Atendimento Médico 24h</li>
+                        <li>Bloco Operatório para Cirurgias Eletivas e Ambulatoriais</li>
+                        <li>Medicina Ocupacional e Programas de Saúde Corporativa</li>
+                    </ul>
+                    <div class="gu-area__companies">
+                        <span>Empresa do grupo:</span>
+                        <a class="gu-company-link" href="/empresas/corpo-e-mente">Corpo e Mente</a>
+                    </div>
+                </div>
+                <div class="gu-area__media">
+                    <img src="../assets/Imagens/Areas/3_Área Negócio_Saúde_Op.1.jpeg" alt="Saúde" loading="eager" decoding="async" width="1200" height="900">
+                </div>
+            </article>
+            <article id="telecomunicacoes" class="gu-area gu-reveal">
+                <div class="gu-area__text">
+                    <span class="gu-area__num">02 / 12</span>
+                    <h2>Telecomunicações</h2>
+                    <p class="gu-area__lead">Conectando pessoas e negócios através de soluções tecnológicas avançadas em telecomunicações, reduzindo distâncias e promovendo a integração.</p>
+                    <ul class="gu-checklist">
+                        <li>Implementação de Redes de Fibra Óptica</li>
+                        <li>Monitorização e Sistemas de Acesso</li>
+                        <li>Projetos Técnicos e Consultoria Especializada</li>
+                        <li>Redes Estruturadas e Cablagem Inteligente</li>
+                        <li>Sistemas de Rádio Frequência</li>
+                        <li>Infraestruturas de Suporte e Data Centers</li>
+                    </ul>
+                    <div class="gu-area__companies">
+                        <span>Empresa do grupo:</span>
+                        <a class="gu-company-link" href="/empresas/fibra">Fibra</a>
+                    </div>
+                </div>
+                <div class="gu-area__media">
+                    <img src="../assets/Imagens/Areas/9_Área Negócio_Telecomunicações.jpg" alt="Telecomunicações" loading="lazy" decoding="async" width="1200" height="900">
+                </div>
+            </article>
+            <article id="ensino" class="gu-area gu-reveal">
+                <div class="gu-area__text">
+                    <span class="gu-area__num">03 / 12</span>
+                    <h2>Ensino</h2>
+                    <p class="gu-area__lead">Investimos na educação técnica e profissionalizante como pilar fundamental para o desenvolvimento social e econômico, preparando as futuras gerações.</p>
+                    <ul class="gu-checklist">
+                        <li>Ensino Dual: formação teórica aliada à prática em ambiente profissional real</li>
+                        <li>Laboratórios, oficinas e equipamentos atualizados</li>
+                        <li>Parcerias com empresas dos setores industrial, agrícola e energético</li>
+                        <li>Foco em empregabilidade, empreendedorismo e inovação técnica</li>
+                    </ul>
+                    <div class="gu-area__companies">
+                        <span>Empresa do grupo:</span>
+                        <a class="gu-company-link" href="/empresas/okukulanaua">Okukulanaua</a>
+                    </div>
+                </div>
+                <div class="gu-area__media">
+                    <img src="../assets/Imagens/Areas/4_Área Negócio_Educação Técnica.jpeg" alt="Ensino" loading="lazy" decoding="async" width="1200" height="900">
+                </div>
+            </article>
+            <article id="agropecuaria" class="gu-area gu-reveal">
+                <div class="gu-area__text">
+                    <span class="gu-area__num">04 / 12</span>
+                    <h2>Agropecuária</h2>
+                    <p class="gu-area__lead">Desenvolvemos projetos agroindustriais sustentáveis, contribuindo para a segurança alimentar e o crescimento do setor primário.</p>
+                    <ul class="gu-checklist">
+                        <li>Produção, Abate e Transformação de Carne de Suíno</li>
+                        <li>Produção e Comercialização de Plantas Ornamentais</li>
+                        <li>Produção Agrícola e Comercialização de Legumes e Produtos Desidratados</li>
+                    </ul>
+                    <div class="gu-area__companies">
+                        <span>Empresa do grupo:</span>
+                        <a class="gu-company-link" href="/empresas/quavi">Quavi</a>
+                    </div>
+                </div>
+                <div class="gu-area__media">
+                    <img src="../assets/Imagens/Areas/1_Área Negócio_Agroindústria_Op.1.jpeg" alt="Agropecuária" loading="lazy" decoding="async" width="1200" height="900">
+                </div>
+            </article>
+            <article id="consultoria" class="gu-area gu-reveal">
+                <div class="gu-area__text">
+                    <span class="gu-area__num">05 / 12</span>
+                    <h2>Consultoria e Gestão</h2>
+                    <p class="gu-area__lead">Oferecemos suporte estratégico e operacional para empresas, otimizando processos e potencializando resultados através de consultoria especializada.</p>
+                    <ul class="gu-checklist">
+                        <li>Gestão de Investimentos Imobiliários</li>
+                        <li>Intermediação e Estruturação de Negócios</li>
+                        <li>Apoio à Internacionalização de Empresas</li>
+                        <li>Consultoria e Gestão Empresarial</li>
+                        <li>Incubação de Empresas (Ninho de Empresas)</li>
+                    </ul>
+                    <div class="gu-area__companies">
+                        <span>Empresa do grupo:</span>
+                        <a class="gu-company-link" href="/empresas/unione">Unione Consultoria</a>
+                    </div>
+                </div>
+                <div class="gu-area__media">
+                    <img src="../assets/Imagens/Areas/10_Área Negócio_Consultoria Gestão.jpg" alt="Consultoria e Gestão" loading="lazy" decoding="async" width="1200" height="900">
+                </div>
+            </article>
+            <article id="energia" class="gu-area gu-reveal">
+                <div class="gu-area__text">
+                    <span class="gu-area__num">06 / 12</span>
+                    <h2>Energia</h2>
+                    <p class="gu-area__lead">Soluções em energia, incluindo energias renováveis, garantindo o abastecimento e a eficiência energética para diversos projetos.</p>
+                    <ul class="gu-checklist">
+                        <li>Fornecimento e Montagem de Subestações e Linhas de Transmissão</li>
+                        <li>Instalação e Manutenção de Ramais de Baixa e Média Tensão</li>
+                        <li>Iluminação Pública e Privada</li>
+                        <li>Montagem e Manutenção de Postos de Transformação</li>
+                        <li>Soluções em Energias Renováveis</li>
+                        <li>Projetos de Eficiência Energética e Sustentabilidade</li>
+                    </ul>
+                    <div class="gu-area__companies">
+                        <span>Empresa do grupo:</span>
+                        <a class="gu-company-link" href="/empresas/mbt">MBT Energia</a>
+                    </div>
+                </div>
+                <div class="gu-area__media">
+                    <img src="../assets/Imagens/Areas/2_Área Negócio_Energia_Op.2.jpg" alt="Energia" loading="lazy" decoding="async" width="1200" height="900">
+                </div>
+            </article>
+            <article id="hotelaria" class="gu-area gu-reveal">
+                <div class="gu-area__text">
+                    <span class="gu-area__num">07 / 12</span>
+                    <h2>Hotelaria e Turismo</h2>
+                    <p class="gu-area__lead">Investimentos no setor de hospitalidade, oferecendo experiências únicas e promovendo o turismo local e nacional.</p>
+                    <ul class="gu-checklist">
+                        <li>Hotelaria Urbana e de Negócios</li>
+                        <li>Turismo Ecológico e de Experiência</li>
+                        <li>Eventos Corporativos e Sociais</li>
+                        <li>Serviços de Restauração e Catering</li>
+                    </ul>
+                    <div class="gu-area__companies">
+                        <span>Empresa do grupo:</span>
+                        <a class="gu-company-link" href="/empresas/kalanaua">Kalanaua</a>
+                    </div>
+                </div>
+                <div class="gu-area__media">
+                    <img src="../assets/Imagens/Areas/12_Área Negócio_Hotelaria.jpg" alt="Hotelaria e Turismo" loading="lazy" decoding="async" width="1200" height="900">
+                </div>
+            </article>
+            <article id="construcao" class="gu-area gu-reveal">
+                <div class="gu-area__text">
+                    <span class="gu-area__num">08 / 12</span>
+                    <h2>Construção Civil</h2>
+                    <p class="gu-area__lead">Execução de obras civis de grande porte, infraestruturas e projetos residenciais com qualidade e segurança.</p>
+                    <ul class="gu-checklist">
+                        <li>Construção de Infraestruturas Residenciais, Comerciais e Institucionais</li>
+                        <li>Execução de Projetos Industriais, Logísticos e Agroindustriais</li>
+                        <li>Obras Públicas de Urbanização, Redes Técnicas e Vias de Acesso</li>
+                        <li>Reabilitação Estrutural e Arquitetónica de Edifícios</li>
+                        <li>Planeamento, Coordenação Técnica e Gestão de Projetos de Obra</li>
+                    </ul>
+                    <div class="gu-area__companies">
+                        <span>Empresa do grupo:</span>
+                        <a class="gu-company-link" href="/empresas/infraone">Infraone</a>
+                    </div>
+                </div>
+                <div class="gu-area__media">
+                    <img src="../assets/Imagens/Areas/6_Área Negócio_Construção Civil.jpg" alt="Construção Civil" loading="lazy" decoding="async" width="1200" height="900">
+                </div>
+            </article>
+            <article id="metalomecanica" class="gu-area gu-reveal">
+                <div class="gu-area__text">
+                    <span class="gu-area__num">09 / 12</span>
+                    <h2>Metalomecânica</h2>
+                    <p class="gu-area__lead">Soluções em estruturas metálicas e serviços especializados de metalomecânica para a indústria.</p>
+                    <ul class="gu-checklist">
+                        <li>Fabricação de Peças e Estruturas Metálicas</li>
+                        <li>Soldadura Técnica e Montagem</li>
+                        <li>Construções Metálicas e Caldeiraria</li>
+                        <li>Reparação e Manutenção Industrial</li>
+                    </ul>
+                    <div class="gu-area__companies">
+                        <span>Empresa do grupo:</span>
+                        <a class="gu-company-link" href="/empresas/metalangol">Metalangol</a>
+                    </div>
+                </div>
+                <div class="gu-area__media">
+                    <img src="../assets/Imagens/Areas/7_Área Negócio_Metalomecânica.jpeg" alt="Metalomecânica" loading="lazy" decoding="async" width="1200" height="900">
+                </div>
+            </article>
+            <article id="carpintaria" class="gu-area gu-reveal">
+                <div class="gu-area__text">
+                    <span class="gu-area__num">10 / 12</span>
+                    <h2>Carpintaria</h2>
+                    <p class="gu-area__lead">Produção de mobiliário e estruturas de madeira com design e acabamento de alta qualidade.</p>
+                    <ul class="gu-checklist">
+                        <li>Fabricação de Mobiliário por Medida</li>
+                        <li>Carpintaria de Interiores e Estruturas em Madeira</li>
+                        <li>Design e Montagem de Cozinhas, Closets e Escritórios</li>
+                        <li>Produção de Portas, Janelas, Tetos Falsos e Revestimentos</li>
+                        <li>Trabalhos de Acabamento Fino e Decoração em Madeira</li>
+                    </ul>
+                    <div class="gu-area__companies">
+                        <span>Empresa do grupo:</span>
+                        <a class="gu-company-link" href="/empresas/mater">Mater</a>
+                    </div>
+                </div>
+                <div class="gu-area__media">
+                    <img src="../assets/Imagens/Areas/8_Área Negócio_Marcenaria.jpg" alt="Carpintaria" loading="lazy" decoding="async" width="1200" height="900">
+                </div>
+            </article>
+            <article id="industria-mecanica" class="gu-area gu-reveal">
+                <div class="gu-area__text">
+                    <span class="gu-area__num">11 / 12</span>
+                    <h2>Indústria Mecânica</h2>
+                    <p class="gu-area__lead">Manutenção e fabricação de peças e equipamentos industriais, apoiando o setor produtivo.</p>
+                    <ul class="gu-checklist">
+                        <li>Soluções em Mecânica e Tecnologia Industrial</li>
+                        <li>Manutenção de Máquinas Industriais e Agrícolas</li>
+                        <li>Manutenção e Reparação de Grupos Geradores</li>
+                        <li>Retificação e Usinagem de Peças (motores, cambotas, cilindros)</li>
+                        <li>Montagem e Instalação de Equipamentos Mecânicos</li>
+                        <li>Serviços de Manutenção Preventiva e Corretiva</li>
+                    </ul>
+                    <div class="gu-area__companies">
+                        <span>Empresa do grupo:</span>
+                        <a class="gu-company-link" href="/empresas/tecnology">Tecnology</a>
+                    </div>
+                </div>
+                <div class="gu-area__media">
+                    <img src="../assets/Imagens/Areas/5_Área Negócio_Mecânica Industrial_Op.2.jpg" alt="Indústria Mecânica" loading="lazy" decoding="async" width="1200" height="900">
+                </div>
+            </article>
+            <article id="juridico" class="gu-area gu-reveal">
+                <div class="gu-area__text">
+                    <span class="gu-area__num">12 / 12</span>
+                    <h2>Consultoria Jurídica</h2>
+                    <p class="gu-area__lead">Serviços jurídicos especializados para apoiar investimentos, contratos e a conformidade das operações.</p>
+                    <ul class="gu-checklist">
+                        <li>Direito Empresarial, Societário e Contratual</li>
+                        <li>Assessoria Jurídica em Investimentos e Parcerias</li>
+                        <li>Regularização Fundiária e Direito Imobiliário</li>
+                        <li>Direito Laboral e Contencioso Administrativo</li>
+                        <li>Consultoria Legal Preventiva e Gestão de Risco</li>
+                    </ul>
+                    <div class="gu-area__companies">
+                        <span>Empresa do grupo:</span>
+                        <a class="gu-company-link" href="/empresas/unione">Unione Consultoria</a>
+                    </div>
+                </div>
+                <div class="gu-area__media">
+                    <img src="../assets/Imagens/Areas/11_Área Negócio_Consultoria Jurídica.jpg" alt="Consultoria Jurídica" loading="lazy" decoding="async" width="1200" height="900">
+                </div>
+            </article>
+        </div>
 
-        <section id="consultoria" class="area-section">
-            <div class="area-info">
-                <h2 data-translate="CONSULTORIA E GESTÃO">Consultoria e Gestão</h2>
-                <p>Oferecemos suporte estratégico e operacional para empresas, otimizando processos e potencializando
-                    resultados através de consultoria especializada.</p>
-                <ul>
-                    <li>Gestão de Investimentos Imobiliários</li>
-                    <li>Intermediação e Estruturação de Negócios</li>
-                    <li>Apoio à Internacionalização de Empresas</li>
-                    <li>Consultoria e Gestão Empresarial</li>
-                    <li>Incubação de Empresas (Ninho de Empresas)</li>
-                </ul>
+        <section class="gu-cta gu-reveal">
+            <div>
+                <h2>Procura um parceiro numa destas áreas?</h2>
+                <p>Fale connosco e encaminhamos o seu pedido para a empresa do grupo certa.</p>
             </div>
-            <div class="area-img">
-                <img src="../assets/Imagens/Areas/10_Área Negócio_Consultoria Gestão.jpg" alt="Consultoria e Gestão">
-            </div>
-        </section>
-
-        <section id="energia" class="area-section">
-            <div class="area-info">
-                <h2 data-translate="ENERGIA">Energia</h2>
-                <p>Soluções em energia, incluindo energias renováveis, garantindo o abastecimento e a eficiência
-                    energética para diversos projetos.</p>
-                <ul>
-                    <li>Fornecimento e Montagem de Subestações e Linhas de Transmissão</li>
-                    <li>Instalação e Manutenção de Ramais de Baixa e Média Tensão</li>
-                    <li>Iluminação Pública e Privada</li>
-                    <li>Montagem e Manutenção de Postos de Transformação</li>
-                    <li>Soluções em Energias Renováveis</li>
-                    <li>Projetos de Eficiência Energética e Sustentabilidade</li>
-                </ul>
-            </div>
-            <div class="area-img">
-                <img src="../assets/Imagens/Areas/2_Área Negócio_Energia_Op.2.jpg" alt="Energia">
-            </div>
-        </section>
-
-        <section id="hotelaria" class="area-section">
-            <div class="area-info">
-                <h2 data-translate="HOTELARIA E TURISMO">Hotelaria e Turismo</h2>
-                <p>Investimentos no setor de hospitalidade, oferecendo experiências únicas e promovendo o turismo local
-                    e nacional.</p>
-                <ul>
-                    <li>Hotelaria Urbana e de Negócios</li>
-                    <li>Turismo Ecológico e de Experiência</li>
-                    <li>Eventos Corporativos e Sociais</li>
-                    <li>Serviços de Restauração e Catering</li>
-                </ul>
-            </div>
-            <div class="area-img">
-                <img src="../assets/Imagens/Areas/12_Área Negócio_Hotelaria.jpg" alt="Hotelaria e Turismo">
-            </div>
-        </section>
-
-        <section id="construcao" class="area-section">
-            <div class="area-info">
-                <h2 data-translate="CONSTRUÇÃO CIVIL">Construção Civil</h2>
-                <p>Execução de obras civis de grande porte, infraestruturas e projetos residenciais com qualidade e
-                    segurança.</p>
-                <ul>
-                    <li>Construção de Infraestruturas Residenciais, Comerciais e Institucionais</li>
-                    <li>Execução de Projetos Industriais, Logísticos e Agroindustriais</li>
-                    <li>Obras Públicas de Urbanização, Redes Técnicas e Vias de Acesso</li>
-                    <li>Reabilitação Estrutural e Arquitetónica de Edifícios</li>
-                    <li>Planeamento, Coordenação Técnica e Gestão de Projetos de Obra</li>
-                </ul>
-            </div>
-            <div class="area-img">
-                <img src="../assets/Imagens/Areas/6_Área Negócio_Construção Civil.jpg" alt="Construção Civil">
-            </div>
-        </section>
-
-        <section id="metalomecanica" class="area-section">
-            <div class="area-info">
-                <h2 data-translate="METALOMECÂNICA">Metalomecânica</h2>
-                <p>Soluções em estruturas metálicas e serviços especializados de metalomecânica para a indústria.</p>
-                <ul>
-                    <li>Fabricação de Peças e Estruturas Metálicas</li>
-                    <li>Soldadura Técnica e Montagem</li>
-                    <li>Construções Metálicas e Caldeiraria</li>
-                    <li>Reparação e Manutenção Industrial</li>
-                </ul>
-            </div>
-            <div class="area-img">
-                <img src="../assets/Imagens/Areas/7_Área Negócio_Metalomecânica.jpeg" alt="Metalomecânica">
-            </div>
-        </section>
-
-        <section id="carpintaria" class="area-section">
-            <div class="area-info">
-                <h2 data-translate="CARPINTARIA">Carpintaria</h2>
-                <p>Produção de mobiliário e estruturas de madeira com design e acabamento de alta qualidade.</p>
-                <ul>
-                    <li>Fabricação de Mobiliário por Medida</li>
-                    <li>Carpintaria de Interiores e Estruturas em Madeira</li>
-                    <li>Design e Montagem de Cozinhas, Closets e Escritórios</li>
-                    <li>Produção de Portas, Janelas, Tetos Falsos e Revestimentos</li>
-                    <li>Trabalhos de Acabamento Fino e Decoração em Madeira</li>
-                </ul>
-            </div>
-            <div class="area-img">
-                <img src="../assets/Imagens/Areas/8_Área Negócio_Marcenaria.jpg" alt="Carpintaria">
-            </div>
-        </section>
-
-        <section id="industria-mecanica" class="area-section">
-            <div class="area-info">
-                <h2 data-translate="INDÚSTRIA MECÂNICA">Indústria Mecânica</h2>
-                <p>Manutenção e fabricação de peças e equipamentos industriais, apoiando o setor produtivo.</p>
-                <ul>
-                    <li>Soluções em Mecânica e Tecnologia Industrial</li>
-                    <li>Manutenção de Máquinas Industriais e Agrícolas</li>
-                    <li>Manutenção e Reparação de Grupos Geradores</li>
-                    <li>Retificação e Usinagem de Peças (motores, cambotas, cilindros)</li>
-                    <li>Montagem e Instalação de Equipamentos Mecânicos</li>
-                    <li>Serviços de Manutenção Preventiva e Corretiva</li>
-                </ul>
-            </div>
-            <div class="area-img">
-                <img src="../assets/Imagens/Areas/5_Área Negócio_Mecânica Industrial_Op.2.jpg" alt="Indústria Mecânica">
-            </div>
-        </section>
-
-        <section id="juridico" class="area-section">
-            <div class="area-info">
-                <h2>Consultoria Jurídica</h2>
-                <p>Serviços jurídicos especializados para apoiar investimentos, contratos e a conformidade das operações.</p>
-                <ul>
-                    <li>Direito Empresarial, Societário e Contratual</li>
-                    <li>Assessoria Jurídica em Investimentos e Parcerias</li>
-                    <li>Regularização Fundiária e Direito Imobiliário</li>
-                    <li>Direito Laboral e Contencioso Administrativo</li>
-                    <li>Consultoria Legal Preventiva e Gestão de Risco</li>
-                </ul>
-            </div>
-            <div class="area-img">
-                <img src="../assets/Imagens/Areas/10_Área Negócio_Consultoria Gestão.jpg" alt="Consultoria Jurídica">
+            <div class="gu-actions" style="margin-top:0">
+                <a class="gu-btn gu-btn--ghost" href="/contactos">Fale connosco</a>
+                <a class="gu-btn gu-btn--ghost" href="/empreendimentos">Ver empreendimentos</a>
             </div>
         </section>
     </main>
@@ -485,7 +504,6 @@
                     </div>
                     <ul class="termo">
                         <li><a href="/privacidade" data-translate="politica-privacidade">Política de Privacidade</a></li>
-                        <li><a href="#" data-translate="termos-condicoes">Termos e Condições</a></li>
                     </ul>
                 </div>
             </div>
@@ -493,32 +511,32 @@
             <div aria-hidden="true" class="footer-logos">
                 <div class="marquee-F">
                     <div class="marquee__group">
-                        <img src="../assets/Logos Brancos/Corpo e Mente.png" alt="cem">
-                        <img src="../assets/Logos Brancos/MBT.png" alt="mbt">
-                        <img src="../assets/Logos Brancos/Quavi.png" alt="quavi">
-                        <img src="../assets/Logos Brancos/Okukulanaua.png" alt="okukulanaua">
-                        <img src="../assets/Logos Brancos/Kalanaua.png" alt="Kalanaua">
-                        <img src="../assets/Logos Brancos/Tecnology.png" alt="Tecnology">
-                        <img src="../assets/Logos Brancos/Unione.png" alt="unione">
-                        <img src="../assets/Logos Brancos/Fibra.png" alt="Fibra">
-                        <img src="../assets/Logos Brancos/Infraone.png" alt="Infraone">
-                        <img src="../assets/Logos Brancos/Integracons.png" alt="Integracons">
-                        <img src="../assets/Logos Brancos/Mater.png" alt="Mater">
-                        <img src="../assets/Logos Brancos/Metalangol.png" alt="Metalangol">
+                        <img src="../assets/Logos Brancos/Corpo e Mente.png" alt="Logótipo Corpo e Mente">
+                        <img src="../assets/Logos Brancos/MBT.png" alt="Logótipo MBT Energia">
+                        <img src="../assets/Logos Brancos/Quavi.png" alt="Logótipo Quavi">
+                        <img src="../assets/Logos Brancos/Okukulanaua.png" alt="Logótipo Okukulanaua">
+                        <img src="../assets/Logos Brancos/Kalanaua.png" alt="Logótipo Kalanaua">
+                        <img src="../assets/Logos Brancos/Tecnology.png" alt="Logótipo Tecnology">
+                        <img src="../assets/Logos Brancos/Unione.png" alt="Logótipo Unione Consultoria">
+                        <img src="../assets/Logos Brancos/Fibra.png" alt="Logótipo Fibra">
+                        <img src="../assets/Logos Brancos/Infraone.png" alt="Logótipo Infraone">
+                        <img src="../assets/Logos Brancos/Integracons.png" alt="Logótipo Integracons">
+                        <img src="../assets/Logos Brancos/Mater.png" alt="Logótipo Mater">
+                        <img src="../assets/Logos Brancos/Metalangol.png" alt="Logótipo Metalangol">
                     </div>
                     <div aria-hidden="true" class="marquee__group">
-                        <img src="../assets/Logos Brancos/Corpo e Mente.png" alt="cem">
-                        <img src="../assets/Logos Brancos/MBT.png" alt="mbt">
-                        <img src="../assets/Logos Brancos/Quavi.png" alt="quavi">
-                        <img src="../assets/Logos Brancos/Okukulanaua.png" alt="okukulanaua">
-                        <img src="../assets/Logos Brancos/Kalanaua.png" alt="Kalanaua">
-                        <img src="../assets/Logos Brancos/Tecnology.png" alt="Tecnology">
-                        <img src="../assets/Logos Brancos/Unione.png" alt="unione">
-                        <img src="../assets/Logos Brancos/Fibra.png" alt="Fibra">
-                        <img src="../assets/Logos Brancos/Infraone.png" alt="Infraone">
-                        <img src="../assets/Logos Brancos/Integracons.png" alt="Integracons">
-                        <img src="../assets/Logos Brancos/Mater.png" alt="Mater">
-                        <img src="../assets/Logos Brancos/Metalangol.png" alt="Metalangol">
+                        <img src="../assets/Logos Brancos/Corpo e Mente.png" alt="Logótipo Corpo e Mente">
+                        <img src="../assets/Logos Brancos/MBT.png" alt="Logótipo MBT Energia">
+                        <img src="../assets/Logos Brancos/Quavi.png" alt="Logótipo Quavi">
+                        <img src="../assets/Logos Brancos/Okukulanaua.png" alt="Logótipo Okukulanaua">
+                        <img src="../assets/Logos Brancos/Kalanaua.png" alt="Logótipo Kalanaua">
+                        <img src="../assets/Logos Brancos/Tecnology.png" alt="Logótipo Tecnology">
+                        <img src="../assets/Logos Brancos/Unione.png" alt="Logótipo Unione Consultoria">
+                        <img src="../assets/Logos Brancos/Fibra.png" alt="Logótipo Fibra">
+                        <img src="../assets/Logos Brancos/Infraone.png" alt="Logótipo Infraone">
+                        <img src="../assets/Logos Brancos/Integracons.png" alt="Logótipo Integracons">
+                        <img src="../assets/Logos Brancos/Mater.png" alt="Logótipo Mater">
+                        <img src="../assets/Logos Brancos/Metalangol.png" alt="Logótipo Metalangol">
                     </div>
 
                 </div>
@@ -532,33 +550,21 @@
     <script src="../js/script.js"></script>
     <script src="../js/routes.js"></script>
     <script src="../js/searchData.js"></script>
-
-
-
-  
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script>gsap.registerPlugin(ScrollTrigger);</script>
-    <script src="https://unpkg.com/@studio-freight/lenis@1.0.36/dist/lenis.umd.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://unpkg.com/@studio-freight/lenis@1.1.4/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
     <script>
-        const lenis = new Lenis({
-            smooth: true,
-            lerp: 0.08,
-            wheelMultiplier: 0.8,
-        });
-
-        function raf(t) {
-            lenis.raf(t);
-            ScrollTrigger.update();
-            requestAnimationFrame(raf);
+        if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+        if (window.Lenis) {
+            window.lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.8 });
+            (function raf(t) {
+                window.lenis.raf(t);
+                if (window.ScrollTrigger) ScrollTrigger.update();
+                requestAnimationFrame(raf);
+            })(0);
         }
-
-        requestAnimationFrame(raf);
     </script>
+    <script src="../js/sections.js"></script>
     <script>
         // Lazy loading para imagens
         document.addEventListener("DOMContentLoaded", function () {

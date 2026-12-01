@@ -38,7 +38,7 @@ const authController = {
         },
       });
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
 
@@ -50,7 +50,7 @@ const authController = {
       });
       res.json(user);
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
 
@@ -95,7 +95,7 @@ const authController = {
 
       res.json({ message: 'Palavra-passe alterada com sucesso' });
     } catch (error) {
-      res.status(500).json({ message: 'Erro interno do servidor', error: error.message });
+      res.status(500).json({ message: 'Erro interno do servidor' });
     }
   },
 };

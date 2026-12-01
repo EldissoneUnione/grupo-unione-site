@@ -18,17 +18,39 @@ const contactRoutes = require('./routes/contactRoutes');
 const teamMemberRoutes = require('./routes/teamMemberRoutes');
 const projectRoutes = require('./routes/projectRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
+const { NODE_ENV } = require('./config/env');
 
 const app = express();
 
+// O site público chega à API através do proxy em frontend/server.js (ou de
+// um proxy reverso em produção), ambos na mesma máquina. Confiar apenas no
+// loopback faz com que req.ip seja o IP real do visitante (X-Forwarded-For),
+// necessário para o limitador de pedidos funcionar por pessoa.
+app.set('trust proxy', 'loopback');
+
 app.use(helmet());
-app.use(cors());
+
+// CORS: em produção só as origens listadas em CORS_ORIGIN (separadas por
+// vírgula). O site usa a API pela mesma origem, por isso normalmente não é
+// preciso listar nada. Em desenvolvimento mantém-se aberto.
+const corsOrigins = (process.env.CORS_ORIGIN || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+app.use(cors({
+  origin: corsOrigins.length ? corsOrigins : NODE_ENV !== 'production',
+}));
+
 app.use(compression());
-app.use(morgan('dev'));
+app.use(morgan(NODE_ENV === 'production' ? 'combined' : 'dev'));
+
 // As notícias enviam a imagem em base64 dentro do JSON, o que aumenta os dados
-// cerca de 37%. Uma imagem de 50 MB chega aqui como ~68 MB de corpo.
-app.use(express.json({ limit: '75mb' }));
-app.use(express.urlencoded({ limit: '75mb', extended: true }));
+// cerca de 37%. Uma imagem de 50 MB chega aqui como ~68 MB de corpo. Esse
+// limite alto fica restrito às rotas de notícias; todas as outras (login,
+// contactos...) aceitam no máximo 1 MB, o que evita abusos de memória.
+app.use('/api/v1/news', express.json({ limit: '75mb' }));
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ limit: '1mb', extended: true }));
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
@@ -120,7 +142,13 @@ app.get('*', (req, res, next) => {
 
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).json({ message: 'Algo deu errado!', error: err.message });
+  if (err.type === 'entity.too.large') {
+    return res.status(413).json({ message: 'Pedido demasiado grande' });
+  }
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ message: 'JSON inválido' });
+  }
+  res.status(500).json({ message: 'Algo deu errado!' });
 });
 
 module.exports = app;

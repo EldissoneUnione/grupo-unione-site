@@ -155,6 +155,82 @@
     });
   }
 
+  // ---- Nossa História: carrossel de marcos com trilho de anos ----
+  function setupHistory() {
+    const root = document.querySelector('.hx');
+    if (!root) return;
+    const slides = Array.from(root.querySelectorAll('.hx__slide'));
+    const tabs = Array.from(root.querySelectorAll('.hx__tab'));
+    if (slides.length < 2) return;
+
+    const prev = root.querySelector('[data-hx="prev"]');
+    const next = root.querySelector('[data-hx="next"]');
+    const counter = root.querySelector('.hx__counter b');
+    const progress = root.querySelector('.hx__progress');
+    const rail = root.querySelector('.hx__rail');
+    let current = 0;
+
+    root.classList.add('hx--js');
+
+    function show(index, focusTab) {
+      index = Math.max(0, Math.min(slides.length - 1, index));
+      const back = index < current;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === index);
+        slide.classList.toggle('is-leaving-back', !back && i < index);
+        slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+      });
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.classList.toggle('is-active', on);
+        tab.classList.toggle('is-done', i < index);
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+      });
+      current = index;
+      if (counter) counter.textContent = String(index + 1).padStart(2, '0');
+      if (progress) progress.style.width = (index / (slides.length - 1)) * 100 + '%';
+      if (prev) prev.disabled = index === 0;
+      if (next) next.disabled = index === slides.length - 1;
+
+      // Carregar já a imagem do marco seguinte para a transição ser imediata
+      const upcoming = slides[index + 1] && slides[index + 1].querySelector('img[loading="lazy"]');
+      if (upcoming) upcoming.loading = 'eager';
+
+      const tab = tabs[index];
+      if (rail && tab && rail.scrollWidth > rail.clientWidth) {
+        rail.scrollTo({ left: tab.offsetLeft - rail.clientWidth / 2 + tab.clientWidth / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+      if (focusTab && tab) tab.focus();
+    }
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)));
+    if (prev) prev.addEventListener('click', () => show(current - 1));
+    if (next) next.addEventListener('click', () => show(current + 1));
+
+    // Teclado no trilho (padrão de separadores: setas, Home, End)
+    root.querySelector('.hx__tabs').addEventListener('keydown', (e) => {
+      const keys = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: slides.length - 1 };
+      if (e.key in keys) {
+        e.preventDefault();
+        show(keys[e.key], true);
+      }
+    });
+
+    // Deslizar no telemóvel
+    const stage = root.querySelector('.hx__stage');
+    let startX = null;
+    stage.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+
+    show(0);
+  }
+
   // ---- Âncora no URL (ex.: /areas-negocios#energia) ----
   // O salto nativo acontece antes de todas as imagens carregarem; repetir
   // depois do "load" garante que a secção certa fica no topo.
@@ -173,6 +249,7 @@
     setupCounters();
     setupAnchorNav();
     setupFilters();
+    setupHistory();
     fixInitialHash();
   });
 })();
